@@ -2,161 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Student Vault — Secure Document Manager</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <style>
-    :root {
-      --bg-canvas: #F3F5FA;
-      --surface: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #64748B;
-      --accent: #0A66FF;
-      --accent-dark: #0052D6;
-      --accent-soft: #EEF4FF;
-      --danger: #E11D48;
-      --success: #10B981;
-      --border: rgba(15, 23, 42, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg-canvas);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    .glass-header {
-      background: rgba(243, 245, 250, 0.84);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .glass-bar {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-top: 1px solid var(--border);
-    }
-
-    .ios-card {
-      background: var(--surface);
-      border-radius: 20px;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-
-    .ios-input {
-      width: 100%;
-      background: #F4F6FA;
-      border: 1.5px solid transparent;
-      border-radius: 13px;
-      padding: 11px 14px;
-      font-size: 14px;
-      color: var(--ink);
-      outline: none;
-      transition: all 0.18s ease;
-    }
-
-    .ios-input:focus {
-      background: #FFFFFF;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(10, 102, 255, 0.12);
-    }
-
-    .pin-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 9999px;
-      border: 2px solid #94A3B8;
-      background: transparent;
-      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .pin-dot.filled {
-      background: #0F172A;
-      border-color: #0F172A;
-      transform: scale(1.16);
-    }
-
-    .pin-dot.error {
-      background: #E11D48;
-      border-color: #E11D48;
-    }
-
-    .keypad-btn {
-      width: 72px;
-      height: 72px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.12);
-      font-size: 25px;
-      font-weight: 600;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.1s ease, background 0.12s ease, box-shadow 0.12s ease;
-      user-select: none;
-    }
-
-    .keypad-btn:hover {
-      background: #FFFFFF;
-      box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.18);
-    }
-
-    .keypad-btn:active {
-      transform: scale(0.92);
-      background: #E2E8F0;
-    }
-
-    .dropzone-active {
-      border-color: #0A66FF !important;
-      background: #EEF4FF !important;
-      transform: scale(1.01);
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-10px); }
-      40% { transform: translateX(10px); }
-      60% { transform: translateX(-7px); }
-      80% { transform: translateX(7px); }
-    }
-
-    .animate-shake { animation: shake 0.38s ease; }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(12px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .animate-enter { animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @media print {
-      @page { size: A4; margin: 14mm; }
-      body { background: #FFFFFF !important; }
-      .no-print { display: none !important; }
-      #printArea { display: block !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Toast Container (highest layer) -->
@@ -165,10 +16,10 @@
   <!-- ======================================= -->
   <!-- 1. LOCK / SETUP PIN SCREEN (z-110)      -->
   <!-- ======================================= -->
-  <div id="pinOverlay" class="fixed inset-0 z-[110] flex flex-col items-center justify-center px-6 py-8 overflow-hidden no-print" style="background: radial-gradient(circle at 18% 18%, #DCEBFF 0%, transparent 45%), radial-gradient(circle at 82% 80%, #E7E0FF 0%, transparent 45%), linear-gradient(180deg, #F5F7FC 0%, #EAEEF7 100%);">
-    <div class="w-full max-w-sm bg-white/75 backdrop-blur-xl border border-white rounded-[32px] p-7 shadow-2xl shadow-slate-900/10 flex flex-col items-center">
-      <div class="w-16 h-16 rounded-[22px] bg-gradient-to-br from-[#0A66FF] to-[#4F46E5] text-white flex items-center justify-center shadow-lg shadow-blue-600/30 mb-4">
-        <i data-lucide="shield-check" class="w-8 h-8"></i>
+  <div id="pinOverlay" class="fixed inset-0 z-[110] flex flex-col items-center justify-center px-3 py-4 sm:px-6 sm:py-8 overflow-y-auto safe-top safe-bottom no-print" style="background: radial-gradient(circle at 18% 18%, #DCEBFF 0%, transparent 45%), radial-gradient(circle at 82% 80%, #E7E0FF 0%, transparent 45%), linear-gradient(180deg, #F5F7FC 0%, #EAEEF7 100%);">
+    <div class="w-full max-w-sm bg-white/75 backdrop-blur-xl border border-white rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 shadow-2xl shadow-slate-900/10 flex flex-col items-center my-auto">
+      <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-[20px] sm:rounded-[22px] bg-gradient-to-br from-[#0A66FF] to-[#4F46E5] text-white flex items-center justify-center shadow-lg shadow-blue-600/30 mb-3 sm:mb-4">
+        <i data-lucide="shield-check" class="w-7 h-7 sm:w-8 sm:h-8"></i>
       </div>
 
       <h1 id="pinTitle" class="text-[22px] font-bold tracking-tight text-[#0F172A] text-center">Set Your Vault PIN</h1>
@@ -181,7 +32,16 @@
         <span id="pinTargetName">Student</span>
       </div>
 
-      <div id="pinDotsRow" class="flex items-center gap-4 my-6">
+      <!-- Account Selector (shown on app unlock) -->
+      <div id="pinAccountSelectorWrap" class="hidden w-full mt-4">
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1.5 text-center">Select Account</label>
+        <div class="relative">
+          <select id="pinAccountSelect" class="ios-input pr-8 text-xs font-bold text-center cursor-pointer bg-white border border-slate-200"></select>
+        </div>
+        <div id="pinAccountRoleHint" class="text-[11px] text-[#0A66FF] font-semibold text-center mt-1.5"></div>
+      </div>
+
+      <div id="pinDotsRow" class="flex items-center gap-4 my-4 sm:my-6">
         <div class="pin-dot" data-dot="0"></div>
         <div class="pin-dot" data-dot="1"></div>
         <div class="pin-dot" data-dot="2"></div>
@@ -190,7 +50,7 @@
 
       <div id="pinErrorText" class="h-5 text-xs font-semibold text-[#E11D48] mb-2 text-center"></div>
 
-      <div class="grid grid-cols-3 gap-x-4 gap-y-3.5">
+      <div class="grid grid-cols-3 gap-x-3 gap-y-2.5 sm:gap-x-4 sm:gap-y-3.5">
         <button type="button" class="keypad-btn" data-key="1">1</button>
         <button type="button" class="keypad-btn" data-key="2">2<span class="text-[9px] tracking-widest text-[#94A3B8] font-bold">ABC</span></button>
         <button type="button" class="keypad-btn" data-key="3">3<span class="text-[9px] tracking-widest text-[#94A3B8] font-bold">DEF</span></button>
@@ -200,16 +60,16 @@
         <button type="button" class="keypad-btn" data-key="7">7<span class="text-[9px] tracking-widest text-[#94A3B8] font-bold">PQRS</span></button>
         <button type="button" class="keypad-btn" data-key="8">8<span class="text-[9px] tracking-widest text-[#94A3B8] font-bold">TUV</span></button>
         <button type="button" class="keypad-btn" data-key="9">9<span class="text-[9px] tracking-widest text-[#94A3B8] font-bold">WXYZ</span></button>
-        <button type="button" id="pinCancelBtn" class="w-[72px] h-[72px] rounded-full flex items-center justify-center text-xs font-bold text-[#64748B] hover:text-[#0F172A] active:scale-95 transition">
+        <button type="button" id="pinCancelBtn" class="keypad-action-btn rounded-full flex items-center justify-center text-xs font-bold text-[#64748B] hover:text-[#0F172A] active:scale-95 transition">
           <span id="pinCancelLabel">Clear</span>
         </button>
         <button type="button" class="keypad-btn" data-key="0">0</button>
-        <button type="button" id="pinBackspaceBtn" class="w-[72px] h-[72px] rounded-full flex items-center justify-center text-[#0F172A] hover:bg-white/60 active:scale-90 transition" aria-label="Backspace">
+        <button type="button" id="pinBackspaceBtn" class="keypad-action-btn rounded-full flex items-center justify-center text-[#0F172A] hover:bg-white/60 active:scale-90 transition" aria-label="Backspace">
           <i data-lucide="delete" class="w-6 h-6"></i>
         </button>
       </div>
 
-      <p class="text-[11px] text-[#94A3B8] mt-5 text-center font-medium">
+      <p class="text-[11px] text-[#94A3B8] mt-4 sm:mt-5 text-center font-medium">
         Tip: You can also type numbers using your keyboard.
       </p>
     </div>
@@ -218,31 +78,51 @@
   <!-- ======================================= -->
   <!-- 2. MAIN APPLICATION SHELL               -->
   <!-- ======================================= -->
-  <div id="mainApp" class="hidden min-h-screen flex flex-col no-print">
+  <div id="mainApp" class="hidden min-h-dvh flex flex-col no-print w-full overflow-x-hidden">
     <!-- Frosted Top Header + Spotlight Search -->
     <header class="glass-header sticky top-0 z-30">
-      <div class="max-w-4xl mx-auto px-4 pt-3.5 pb-3.5">
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0A66FF] to-[#4F46E5] text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/20">
-              <i data-lucide="shield-check" class="w-5 h-5"></i>
+      <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-3 pb-3">
+        <div class="flex items-center justify-between gap-2 sm:gap-3 mb-2.5 sm:mb-3">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0A66FF] to-[#4F46E5] text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/20">
+              <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </div>
             <div class="min-w-0">
-              <h1 class="text-lg font-extrabold tracking-tight leading-none text-[#0F172A] truncate">Student Vault</h1>
-              <div class="flex items-center gap-1.5 mt-1">
-                <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-[#10B981]"></span>
-                <span id="cloudStatusText" class="text-[11px] text-[#64748B] font-semibold truncate">Local Encrypted Vault</span>
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-[#0F172A] truncate">Student Vault</h1>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1">
+                <div class="flex items-center gap-1 min-w-0">
+                  <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
+                  <span id="cloudStatusText" class="text-[10px] sm:text-[11px] text-[#64748B] font-semibold truncate">Local Encrypted Vault</span>
+                </div>
+                <span id="liveDateTimeText" class="text-[9px] sm:text-[10px] font-bold text-[#0A66FF] bg-[#EEF4FF] px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">--</span>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="openSettingsBtn" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-200/80 text-[#0F172A] hover:bg-slate-50 active:scale-95 transition flex items-center gap-1.5 text-xs font-bold shadow-sm" title="Cloud & Settings">
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <span id="activeRoleBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#EEF4FF] text-[#0A66FF] text-[11px] font-bold">
+              <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+              <span id="activeRoleText">Principal</span>
+            </span>
+            <button id="openTrashBtn" type="button" class="relative p-2 sm:px-3 sm:py-2 rounded-xl bg-white border border-rose-200/80 text-[#E11D48] hover:bg-rose-50 active:scale-95 transition flex items-center gap-1.5 text-xs font-bold shadow-sm" title="Trash Box (Auto-deletes after 2 days)">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Trash</span>
+              <span id="trashCountBadge" class="hidden absolute -top-1 -right-1 sm:static px-1.5 py-0.5 rounded-full bg-[#E11D48] text-white text-[9px] sm:text-[10px] font-extrabold leading-none">0</span>
+            </button>
+            <button id="openAccountsBtn" type="button" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white border border-slate-200/80 text-[#0F172A] hover:bg-slate-50 active:scale-95 transition flex items-center gap-1.5 text-xs font-bold shadow-sm" title="Manage Class Incharge Accounts">
+              <i data-lucide="users-round" class="w-4 h-4 text-indigo-600"></i>
+              <span class="hidden sm:inline">Accounts</span>
+            </button>
+            <button id="openSettingsBtn" type="button" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white border border-slate-200/80 text-[#0F172A] hover:bg-slate-50 active:scale-95 transition flex items-center gap-1.5 text-xs font-bold shadow-sm" title="Cloud & Settings">
               <i data-lucide="cloud-cog" class="w-4 h-4 text-[#0A66FF]"></i>
               <span class="hidden sm:inline">Cloud & Settings</span>
             </button>
-            <button id="lockAppBtn" type="button" class="p-2 rounded-xl bg-white border border-slate-200/80 text-[#0F172A] hover:bg-slate-50 active:scale-95 transition shadow-sm" title="Lock Vault">
+            <button id="lockAppBtn" type="button" class="p-2 rounded-xl bg-white border border-slate-200/80 text-[#0F172A] hover:bg-slate-50 active:scale-95 transition shadow-sm" title="Switch Account / Lock Vault">
               <i data-lucide="lock" class="w-4 h-4"></i>
+            </button>
+            <button id="openSideDrawerBtn" type="button" class="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-[#0F172A] text-white hover:bg-black active:scale-95 transition flex items-center gap-1.5 text-xs font-bold shadow-sm" title="Open Command Menu">
+              <i data-lucide="menu" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Menu</span>
             </button>
           </div>
         </div>
@@ -266,72 +146,355 @@
 
     <!-- Main Content -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-4 pb-28">
-      <!-- KPI Strip -->
-      <div class="grid grid-cols-3 gap-3 mb-4">
-        <div class="ios-card p-3.5 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-[#EEF4FF] text-[#0A66FF] flex items-center justify-center shrink-0 hidden sm:flex">
-            <i data-lucide="users" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <div class="text-[11px] font-semibold text-[#64748B]">Students</div>
-            <div id="statStudents" class="text-xl font-extrabold tracking-tight text-[#0F172A]">0</div>
-          </div>
+      <!-- LIVE TODAY'S TEACHER ADJUSTMENT BANNER (Visible to Principal & Incharge) -->
+      <div id="liveAdjustmentBanner" class="hidden mb-3 rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 px-3.5 py-2.5 shadow-sm">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Today's Teacher Adjustment (Live)</span>
         </div>
-        <div class="ios-card p-3.5 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 hidden sm:flex">
-            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+        <div id="liveAdjustmentBannerList" class="space-y-1 text-xs font-bold text-slate-800"></div>
+      </div>
+
+      <!-- Primary Section Switcher: Students / Attendance -->
+      <div class="p-1 rounded-2xl bg-slate-200/75 flex gap-1 mb-4">
+        <button id="viewTabStudents" type="button" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white text-[#0F172A] shadow-sm">
+          <i data-lucide="users" class="w-4 h-4 text-[#0A66FF]"></i>
+          Students
+        </button>
+        <button id="viewTabAttendance" type="button" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-[#64748B] hover:text-[#0F172A]">
+          <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+          Attendance
+        </button>
+      </div>
+
+      <!-- STUDENTS VIEW -->
+      <div id="studentsView">
+        <!-- Principal Admin Executive Dashboard -->
+        <div id="principalDashboardCard" class="hidden ios-card p-4 mb-4 space-y-3 border border-blue-100 bg-gradient-to-br from-white via-white to-[#F2F7FF]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF4FF] text-[#0A66FF] text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                <i data-lucide="shield-check" class="w-3 h-3"></i> Admin Control Center
+              </div>
+              <h2 class="text-base font-extrabold text-[#0F172A]">Principal Dashboard</h2>
+              <p id="pdDateLabel" class="text-[11px] font-semibold text-[#64748B]">Today's school overview</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="pdOpenAccountsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold flex items-center gap-1 transition">
+                <i data-lucide="users-round" class="w-3.5 h-3.5"></i> Teachers
+              </button>
+              <button id="pdOpenAttBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#0A66FF] hover:bg-[#0052D6] text-white text-[11px] font-bold flex items-center gap-1 transition shadow-sm">
+                <i data-lucide="calendar-check-2" class="w-3.5 h-3.5"></i> Attendance
+              </button>
+              <button id="pdOpenAdjBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center gap-1 transition">
+                <i data-lucide="user-cog" class="w-3.5 h-3.5"></i> Adjustment
+              </button>
+            </div>
           </div>
+
+          <!-- Today Attendance KPIs -->
+          <div id="pdKpiRow" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+
+          <!-- Class-wise Live Attendance Breakdown -->
           <div>
-            <div class="text-[11px] font-semibold text-[#64748B]">Documents</div>
-            <div id="statDocs" class="text-xl font-extrabold tracking-tight text-[#0F172A]">0</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Class-wise Today Summary</div>
+            <div id="pdClassGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
+
+          <!-- Today Active Teacher Adjustments -->
+          <div id="pdAdjWrap" class="hidden rounded-2xl bg-amber-50/80 border border-amber-200/80 p-2.5 text-[11px] text-amber-900"></div>
         </div>
-        <div class="ios-card p-3.5 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0 hidden sm:flex">
-            <i data-lucide="shield" class="w-4 h-4"></i>
+
+        <!-- Incharge Scope Notice -->
+        <div id="inchargeScopeBanner" class="hidden mb-3 px-3.5 py-2.5 rounded-2xl bg-indigo-50 border border-indigo-200/80 text-indigo-800 text-xs font-semibold flex items-center justify-between gap-2">
+          <span class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+            <span id="inchargeScopeText">Viewing assigned class only</span>
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 shrink-0">Incharge</span>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <div class="ios-card p-3.5 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#EEF4FF] text-[#0A66FF] flex items-center justify-center shrink-0 hidden sm:flex">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-semibold text-[#64748B]">Students</div>
+              <div id="statStudents" class="text-xl font-extrabold tracking-tight text-[#0F172A]">0</div>
+            </div>
           </div>
-          <div>
-            <div class="text-[11px] font-semibold text-[#64748B]">PIN Guard</div>
-            <div class="text-xs sm:text-sm font-bold text-emerald-600 flex items-center gap-1 mt-1">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Protected
+          <div class="ios-card p-3.5 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 hidden sm:flex">
+              <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-semibold text-[#64748B]">Documents</div>
+              <div id="statDocs" class="text-xl font-extrabold tracking-tight text-[#0F172A]">0</div>
+            </div>
+          </div>
+          <div class="ios-card p-3.5 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0 hidden sm:flex">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-semibold text-[#64748B]">PIN Guard</div>
+              <div class="text-xs sm:text-sm font-bold text-emerald-600 flex items-center gap-1 mt-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Protected
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Class Filter Pills -->
-      <div id="classFilterRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
+        <!-- Class Filter Pills -->
+        <div id="classFilterRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
 
-      <!-- Section Heading -->
-      <div class="flex items-center justify-between mb-2.5 px-1">
-        <h2 id="listHeading" class="text-xs font-bold uppercase tracking-wider text-[#64748B]">All Students</h2>
-        <span class="text-[11px] font-medium text-[#94A3B8] flex items-center gap-1">
-          <i data-lucide="lock" class="w-3 h-3"></i>
-          PIN required to open record
-        </span>
-      </div>
-
-      <!-- Student Grid -->
-      <div id="studentList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden ios-card p-10 text-center mt-4">
-        <div class="w-14 h-14 rounded-2xl bg-[#EEF4FF] text-[#0A66FF] flex items-center justify-center mx-auto mb-3">
-          <i data-lucide="user-search" class="w-7 h-7"></i>
+        <!-- Section Heading -->
+        <div class="flex items-center justify-between mb-2.5 px-1 gap-2">
+          <div class="flex items-center gap-2 min-w-0 flex-wrap">
+            <h2 id="listHeading" class="text-xs font-bold uppercase tracking-wider text-[#64748B] truncate">All Students</h2>
+            <button id="renameClassBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-[#EEF4FF] hover:bg-blue-100 text-[#0A66FF] text-[10px] font-extrabold flex items-center gap-1 transition shrink-0" title="Rename this class">
+              <i data-lucide="pencil" class="w-3 h-3"></i> Rename Class
+            </button>
+            <button id="deleteClassBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#E11D48] text-[10px] font-extrabold flex items-center gap-1 transition shrink-0" title="Move this class to 2-day Trash Box">
+              <i data-lucide="trash-2" class="w-3 h-3"></i> Delete Class
+            </button>
+          </div>
+          <span class="text-[11px] font-medium text-[#94A3B8] flex items-center gap-1 shrink-0">
+            <i data-lucide="chevron-right" class="w-3 h-3"></i>
+            Tap card to view record
+          </span>
         </div>
-        <h3 class="text-base font-bold text-[#0F172A]">No matching students</h3>
-        <p class="text-sm text-[#64748B] mt-1">Try another search query or tap <b>Add Student</b> below.</p>
+
+        <!-- Student Grid -->
+        <div id="studentList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden ios-card p-10 text-center mt-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#EEF4FF] text-[#0A66FF] flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="user-search" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#0F172A]">No matching students</h3>
+          <p id="emptyStateHint" class="text-sm text-[#64748B] mt-1">Try another search query or tap <b>Add Student</b> below.</p>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE VIEW -->
+      <div id="attendanceView" class="hidden space-y-4">
+        <!-- Controls Card -->
+        <div class="ios-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-[#0F172A] flex items-center gap-2">
+                <i data-lucide="calendar-check-2" class="w-5 h-5 text-[#0A66FF]"></i>
+                Daily Attendance Register
+              </h2>
+              <p id="attScopeSubtitle" class="text-xs text-[#64748B] mt-0.5">Mark attendance class-wise and section-wise.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="printAttPdfBtn" type="button" class="px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-black text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print PDF
+              </button>
+              <button id="exportAttCsvBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Attendance Date</label>
+              <input id="attDateInput" type="date" class="ios-input text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Class</label>
+              <select id="attClassSelect" class="ios-input text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Section</label>
+              <select id="attSectionSelect" class="ios-input text-xs font-bold"></select>
+            </div>
+          </div>
+
+          <!-- Bulk Actions -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="markAllPresentBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="check-check" class="w-3.5 h-3.5"></i> Mark All Present
+            </button>
+            <button id="markAllAbsentBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#E11D48] text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Mark All Absent
+            </button>
+            <button id="saveAttendanceBtn" type="button" class="ml-auto px-4 py-2 rounded-xl bg-[#0A66FF] hover:bg-[#0052D6] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i> Save Attendance
+            </button>
+          </div>
+        </div>
+
+        <!-- Attendance KPI Strip -->
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+          <div class="ios-card p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Total</div>
+            <div id="attStatTotal" class="text-lg font-extrabold text-[#0F172A]">0</div>
+          </div>
+          <div class="ios-card p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-emerald-600">Present</div>
+            <div id="attStatPresent" class="text-lg font-extrabold text-emerald-600">0</div>
+          </div>
+          <div class="ios-card p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-[#E11D48]">Absent</div>
+            <div id="attStatAbsent" class="text-lg font-extrabold text-[#E11D48]">0</div>
+          </div>
+          <div class="ios-card p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-amber-600">Late</div>
+            <div id="attStatLate" class="text-lg font-extrabold text-amber-600">0</div>
+          </div>
+          <div class="ios-card p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-blue-600">Leave</div>
+            <div id="attStatLeave" class="text-lg font-extrabold text-blue-600">0</div>
+          </div>
+          <div class="ios-card p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Rate</div>
+            <div id="attStatRate" class="text-lg font-extrabold text-[#0F172A]">0%</div>
+          </div>
+        </div>
+
+        <!-- Student Attendance Rows -->
+        <div id="attendanceList" class="space-y-2.5"></div>
+
+        <!-- Empty Attendance State -->
+        <div id="attEmptyState" class="hidden ios-card p-8 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-[#EEF4FF] text-[#0A66FF] flex items-center justify-center mx-auto mb-2.5">
+            <i data-lucide="calendar-x" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-sm font-bold text-[#0F172A]">No students in this class/section</h3>
+          <p class="text-xs text-[#64748B] mt-1">Select another class/section or add students first.</p>
+        </div>
+
+        <!-- Recent Attendance History -->
+        <div id="recentAttHistoryCard" class="ios-card p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="history" class="w-3.5 h-3.5"></i> Recent Attendance History
+          </h3>
+          <div id="attHistoryList" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <!-- Principal Student Date-Range Attendance Report -->
+        <div id="principalAttReportCard" class="ios-card p-4 space-y-3 border border-blue-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0F172A] flex items-center gap-2">
+                <i data-lucide="file-bar-chart-2" class="w-4 h-4 text-[#0A66FF]"></i>
+                Admin Attendance Reports (Date Range &amp; Class Group)
+              </h3>
+              <p class="text-[11px] text-[#64748B] mt-0.5">Principal Admin: View exact date &amp; time record for any student or download full class PDF.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button id="openMonthlyReportBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 transition shadow-sm">
+                <i data-lucide="table-properties" class="w-3 h-3"></i> Report
+              </button>
+              <button id="reportPrintPdfBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#0F172A] hover:bg-black text-white text-[11px] font-bold flex items-center gap-1 transition">
+                <i data-lucide="printer" class="w-3 h-3"></i> Student PDF
+              </button>
+              <button id="reportClassGroupPdfBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold flex items-center gap-1 transition">
+                <i data-lucide="file-spreadsheet" class="w-3 h-3"></i> Class Group PDF
+              </button>
+              <button id="reportExportCsvBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] text-[11px] font-bold flex items-center gap-1 transition">
+                <i data-lucide="download" class="w-3 h-3"></i> CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="reportStudentSearchInput" type="text" autocomplete="off" placeholder="Search student by name, roll no., class, or phone..." class="ios-input pl-9 text-xs font-semibold" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Select Student</label>
+              <select id="reportStudentSelect" class="ios-input text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">From Date</label>
+              <input id="reportFromDate" type="date" class="ios-input text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">To Date</label>
+              <input id="reportToDate" type="date" class="ios-input text-xs font-bold" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="viewStudentReportBtn" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#0A66FF] hover:bg-[#0052D6] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i> View Attendance Report
+            </button>
+            <select id="reportGroupClassSelect" class="ios-input text-xs font-bold sm:w-48"></select>
+          </div>
+
+          <div id="studentReportProfileBox" class="hidden rounded-2xl bg-[#F5F8FF] border border-blue-200/80 p-3"></div>
+          <div id="studentReportSummary" class="hidden grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+          <div id="studentReportTableWrap" class="hidden max-h-80 overflow-y-auto rounded-2xl border border-slate-200/80"></div>
+        </div>
+
+        <!-- Principal Teacher Adjustment (Substitute Teacher) Card -->
+        <div id="teacherAdjustmentCard" class="ios-card p-4 space-y-3 border border-amber-200/80">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0F172A] flex items-center gap-2">
+                <i data-lucide="user-cog" class="w-4 h-4 text-amber-600"></i>
+                Teacher Adjustment (Substitute Duty)
+              </h3>
+              <p class="text-[11px] text-[#64748B] mt-0.5">If a class incharge is absent, assign a substitute teacher for that class &amp; date.</p>
+            </div>
+          </div>
+
+          <form id="adjustmentForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Adjustment Date</label>
+              <input id="adjDateInput" type="date" class="ios-input text-xs font-bold" required />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Class / Section</label>
+              <input id="adjClassInput" type="text" list="adjClassDatalist" placeholder="e.g., 10TH POANMA - A" class="ios-input text-xs font-bold" required />
+              <datalist id="adjClassDatalist"></datalist>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Absent / Original Teacher</label>
+              <input id="adjOriginalTeacherInput" type="text" placeholder="e.g., Poonam Mam" class="ios-input text-xs font-bold" required />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Adjustment / Substitute Teacher</label>
+              <input id="adjSubTeacherInput" type="text" placeholder="e.g., Sunita Mam" class="ios-input text-xs font-bold" required />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Reason / Note (Optional)</label>
+              <input id="adjNoteInput" type="text" placeholder="e.g., On Medical Leave / Duty Adjustment" class="ios-input text-xs" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Save Teacher Adjustment
+              </button>
+            </div>
+          </form>
+
+          <div id="adjustmentsList" class="space-y-2 text-xs"></div>
+        </div>
       </div>
     </main>
 
     <!-- Fixed Bottom Primary Bar -->
     <div class="glass-bar fixed bottom-0 inset-x-0 z-30">
-      <div class="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
-        <button id="addStudentBtn" type="button" class="flex-1 bg-gradient-to-r from-[#0A66FF] to-[#2563EB] hover:from-[#0052D6] hover:to-[#1D4ED8] active:scale-[0.985] transition text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 text-sm">
-          <i data-lucide="user-plus" class="w-4 h-4"></i>
-          Add Student
+      <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-3">
+        <button id="addStudentBtn" type="button" class="flex-1 bg-gradient-to-r from-[#0A66FF] to-[#2563EB] hover:from-[#0052D6] hover:to-[#1D4ED8] active:scale-[0.985] transition text-white font-bold py-3 px-3 sm:py-3.5 sm:px-5 rounded-2xl shadow-lg shadow-blue-600/25 flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap">
+          <i data-lucide="user-plus" class="w-4 h-4 shrink-0"></i>
+          <span>Add Student</span>
         </button>
-        <button id="quickSyncBtn" type="button" class="px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-[#0F172A] hover:bg-slate-50 active:scale-[0.98] transition text-sm font-bold flex items-center gap-1.5 shadow-sm" title="Sync with Supabase">
+        <button id="openQuickAttBottomBtn" type="button" class="flex-1 bg-gradient-to-r from-[#10B981] to-[#059669] hover:from-[#059669] hover:to-[#047857] active:scale-[0.985] transition text-white font-bold py-3 px-3 sm:py-3.5 sm:px-5 rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap">
+          <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
+          <span>Quick Att<span class="hidden sm:inline">endance (A/P/LV)</span></span>
+        </button>
+        <button id="quickSyncBtn" type="button" class="p-3 sm:px-4 sm:py-3.5 rounded-2xl bg-white border border-slate-200 text-[#0F172A] hover:bg-slate-50 active:scale-[0.98] transition text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm shrink-0" title="Sync with Supabase">
           <i data-lucide="refresh-cw" class="w-4 h-4 text-[#0A66FF]"></i>
           <span class="hidden sm:inline">Sync</span>
         </button>
@@ -343,7 +506,7 @@
   <!-- 3. STUDENT DETAIL VAULT MODAL (z-50)    -->
   <!-- ======================================= -->
   <div id="detailModal" class="hidden fixed inset-0 z-[50] bg-slate-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
-    <div class="bg-[#F3F5FA] w-full sm:max-w-2xl h-[94vh] sm:h-[90vh] sm:rounded-[28px] rounded-t-[28px] flex flex-col overflow-hidden shadow-2xl animate-enter">
+    <div class="bg-[#F3F5FA] w-full sm:max-w-2xl h-[94dvh] sm:h-[90vh] sm:rounded-[28px] rounded-t-[28px] flex flex-col overflow-hidden shadow-2xl animate-enter">
       <!-- Top Bar -->
       <div class="bg-white/95 backdrop-blur border-b border-slate-200/70 px-4 py-3 flex items-center justify-between shrink-0">
         <button type="button" id="closeDetailBtn" class="px-2.5 py-1.5 rounded-xl text-[#0A66FF] font-bold text-sm flex items-center gap-1 hover:bg-[#EEF4FF] transition">
@@ -374,7 +537,7 @@
   <!-- 4. CLOUD & SETTINGS MODAL (z-65)        -->
   <!-- ======================================= -->
   <div id="settingsModal" class="hidden fixed inset-0 z-[65] bg-slate-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
-    <div class="bg-[#F3F5FA] w-full sm:max-w-lg h-[90vh] sm:h-auto sm:max-h-[88vh] sm:rounded-[28px] rounded-t-[28px] flex flex-col overflow-hidden shadow-2xl animate-enter">
+    <div class="bg-[#F3F5FA] w-full sm:max-w-lg h-[90dvh] sm:h-auto sm:max-h-[88vh] sm:rounded-[28px] rounded-t-[28px] flex flex-col overflow-hidden shadow-2xl animate-enter">
       <div class="bg-white border-b border-slate-200/70 px-5 py-3.5 flex items-center justify-between shrink-0">
         <h2 class="text-base font-bold text-[#0F172A]">Cloud Sync & Settings</h2>
         <button type="button" id="closeSettingsBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
@@ -425,7 +588,7 @@
             </button>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="copySqlBtn" class="py-2 py-2.5 px-3 rounded-xl bg-slate-100 text-[#0F172A] text-xs font-bold hover:bg-slate-200 transition flex items-center justify-center gap-1">
+            <button type="button" id="copySqlBtn" class="py-2.5 px-3 rounded-xl bg-slate-100 text-[#0F172A] text-xs font-bold hover:bg-slate-200 transition flex items-center justify-center gap-1">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy SQL Schema
             </button>
             <button type="button" id="openSqlEditorBtn" class="py-2.5 px-3 rounded-xl bg-slate-100 text-[#0A66FF] text-xs font-bold hover:bg-blue-50 transition flex items-center justify-center gap-1">
@@ -512,10 +675,401 @@
   </div>
 
   <!-- ======================================= -->
+  <!-- 4B. MANAGE ACCOUNTS MODAL (z-68)        -->
+  <!-- ======================================= -->
+  <div id="accountsModal" class="hidden fixed inset-0 z-[68] bg-slate-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+    <div class="bg-[#F3F5FA] w-full sm:max-w-xl h-[92dvh] sm:h-auto sm:max-h-[88vh] sm:rounded-[28px] rounded-t-[28px] flex flex-col overflow-hidden shadow-2xl animate-enter">
+      <div class="bg-white border-b border-slate-200/70 px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-base font-extrabold text-[#0F172A] flex items-center gap-2">
+            <i data-lucide="users-round" class="w-4 h-4 text-indigo-600"></i>
+            Principal &amp; Class Incharge Accounts
+          </h2>
+          <p class="text-[11px] text-[#64748B]">Create class-wise incharge logins for attendance marking.</p>
+        </div>
+        <button type="button" id="closeAccountsBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Create / Edit Account Form -->
+        <form id="accountForm" class="ios-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="accFormTitle" class="text-sm font-bold text-[#0F172A]">Create Class Incharge Account</h3>
+            <button type="button" id="accFormResetBtn" class="hidden text-[11px] font-bold text-[#64748B] hover:text-[#0F172A]">Cancel Edit</button>
+          </div>
+          <input type="hidden" id="editingAccountId" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Role *</label>
+              <select id="accRoleInput" class="ios-input text-xs font-bold">
+                <option value="incharge">Class Incharge</option>
+                <option value="principal">Principal (All Classes)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+              <input id="accNameInput" type="text" required placeholder="e.g., Ramesh Kumar" class="ios-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Username / ID *</label>
+              <input id="accUsernameInput" type="text" required placeholder="e.g., class10a" class="ios-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">4-Digit Login PIN *</label>
+              <input id="accPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="e.g., 1234" class="ios-input" />
+              <p id="accPinHint" class="text-[10px] text-slate-400 mt-0.5">4 digits only (0-9). Leave blank while editing to keep old PIN.</p>
+            </div>
+            <div id="accClassWrap">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Class *</label>
+              <input id="accClassInput" list="existingClassesDatalist" type="text" placeholder="e.g., 10th" class="ios-input" />
+              <datalist id="existingClassesDatalist"></datalist>
+            </div>
+            <div id="accSectionWrap">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Section <span class="text-slate-400 font-normal">(blank = All)</span></label>
+              <input id="accSectionInput" type="text" placeholder="e.g., A" class="ios-input uppercase" />
+            </div>
+          </div>
+
+          <button type="submit" id="saveAccountBtn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Save Account
+          </button>
+        </form>
+
+        <!-- Existing Accounts List -->
+        <div class="ios-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Active Accounts</h3>
+            <span id="accountsCountBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">0</span>
+          </div>
+          <div id="accountsList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================= -->
+  <!-- 4G. MONTHLY MATRIX REPORT MODAL (z-92)  -->
+  <!-- ======================================= -->
+  <div id="monthlyReportModal" class="hidden fixed inset-0 z-[92] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-0 sm:p-3 no-print">
+    <div class="bg-[#F3F5FA] w-full h-[100dvh] sm:h-[94vh] sm:max-w-[98vw] sm:rounded-[24px] flex flex-col overflow-hidden shadow-2xl animate-enter">
+      <!-- Header -->
+      <div class="bg-white border-b border-slate-200/70 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A] flex items-center gap-2 truncate">
+            <i data-lucide="table-properties" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            Attendance Register Report (Horizontal 1–31 Format)
+          </h2>
+          <p class="text-[11px] text-[#64748B] truncate">Month-wise, Class-wise, Date-wise &amp; Student-wise filter • Fits on 1 A4 Landscape page.</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="mrPrintPdfBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0F172A] hover:bg-black text-white text-xs font-bold flex items-center gap-1 transition shadow-sm">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Print PDF (1 Page)</span><span class="sm:hidden">PDF</span>
+          </button>
+          <button id="mrExportCsvBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] text-xs font-bold flex items-center gap-1 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
+          </button>
+          <button id="closeMonthlyReportBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="bg-white border-b border-slate-200/70 px-4 py-3 grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-end shrink-0">
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Month</label>
+          <input id="mrMonthInput" type="month" class="ios-input text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Class</label>
+          <select id="mrClassSelect" class="ios-input text-xs font-bold"></select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">From Date</label>
+          <input id="mrFromDate" type="date" class="ios-input text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">To Date</label>
+          <input id="mrToDate" type="date" class="ios-input text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Student</label>
+          <select id="mrStudentSelect" class="ios-input text-xs font-bold"></select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Search Name / Father</label>
+          <input id="mrStudentSearchInput" type="text" placeholder="Type name / roll..." class="ios-input text-xs font-semibold" />
+        </div>
+      </div>
+
+      <!-- Summary Strip -->
+      <div id="mrSummaryStrip" class="px-4 py-2 bg-[#F8FAFC] border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#0F172A] shrink-0"></div>
+
+      <!-- Horizontal Table Preview -->
+      <div class="flex-1 overflow-auto p-3">
+        <div id="mrTableWrap" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-x-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================= -->
+  <!-- 4E. RIGHT-TO-LEFT SLIDE DRAWER (z-88)   -->
+  <!-- ======================================= -->
+  <div id="sideDrawerOverlay" class="hidden fixed inset-0 z-[88] bg-slate-900/40 backdrop-blur-sm flex justify-end no-print transition-opacity duration-200">
+    <aside id="sideDrawerPanel" class="w-[84vw] max-w-xs h-full bg-[#F3F5FA] shadow-2xl flex flex-col transform translate-x-full transition-transform duration-250 ease-out overflow-hidden">
+      <div class="bg-white border-b border-slate-200/70 px-4 py-4 flex items-center justify-between shrink-0">
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold text-[#0F172A] truncate">Command Menu</div>
+          <div id="drawerRoleSubtitle" class="text-[11px] font-semibold text-[#0A66FF] truncate">Principal Admin</div>
+        </div>
+        <button id="closeSideDrawerBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 space-y-3">
+        <div class="ios-card p-2 space-y-1">
+          <div class="px-2.5 pt-1 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Navigation</div>
+          <button type="button" data-drawer-action="students" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-[#EEF4FF] text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="users" class="w-4 h-4 text-[#0A66FF]"></i> Students
+          </button>
+          <button type="button" data-drawer-action="attendance" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-[#EEF4FF] text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="calendar-check-2" class="w-4 h-4 text-emerald-600"></i> Attendance
+          </button>
+          <button type="button" data-drawer-action="quick_att" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="smartphone" class="w-4 h-4 text-emerald-600"></i> Quick Attendance (A/P/LV)
+          </button>
+          <button type="button" data-drawer-action="history" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-[#EEF4FF] text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="history" class="w-4 h-4 text-slate-600"></i> Recent Attendance History
+          </button>
+        </div>
+
+        <div id="drawerAdminSection" class="ios-card p-2 space-y-1">
+          <div class="px-2.5 pt-1 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Principal Admin Commands</div>
+          <button type="button" data-drawer-action="reports" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-[#EEF4FF] text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="file-bar-chart-2" class="w-4 h-4 text-[#0A66FF]"></i> Admin Attendance Reports
+          </button>
+          <button type="button" data-drawer-action="adjustments" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-amber-50 text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="user-cog" class="w-4 h-4 text-amber-600"></i> Teacher Adjustment
+          </button>
+          <button type="button" data-drawer-action="rename_class" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-[#EEF4FF] text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="pencil" class="w-4 h-4 text-indigo-600"></i> Rename Class
+          </button>
+          <button type="button" data-drawer-action="accounts" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="users-round" class="w-4 h-4 text-indigo-600"></i> Manage Accounts
+          </button>
+          <button type="button" data-drawer-action="trash" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-rose-50 text-[#E11D48] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Trash Box (2-Day Recovery)
+          </button>
+          <button type="button" data-drawer-action="settings" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-slate-100 text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="cloud-cog" class="w-4 h-4 text-[#0A66FF]"></i> Cloud &amp; Settings
+          </button>
+        </div>
+
+        <div class="ios-card p-2">
+          <button type="button" data-drawer-action="lock" class="drawer-cmd-btn w-full px-3 py-2.5 rounded-xl hover:bg-rose-50 text-[#0F172A] text-xs font-bold flex items-center gap-2.5 transition">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-600"></i> Switch Account / Lock
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================================= -->
+  <!-- 4F. RENAME CLASS MODAL (z-90)           -->
+  <!-- ======================================= -->
+  <div id="renameClassModal" class="hidden fixed inset-0 z-[90] bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <form id="renameClassForm" class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-3 animate-enter">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#0F172A] flex items-center gap-2">
+          <i data-lucide="pencil" class="w-4 h-4 text-[#0A66FF]"></i> Rename Class
+        </h3>
+        <button id="closeRenameClassBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-[11px] text-[#64748B]">Updates all students, linked class incharge accounts, and adjustments safely without losing any attendance data.</p>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Current Class Name</label>
+        <select id="renameOldClassSelect" class="ios-input text-xs font-bold" required></select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">New Class Name</label>
+        <input id="renameNewClassInput" type="text" placeholder="e.g., 10TH POONAM" class="ios-input text-xs font-bold" required />
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="cancelRenameClassBtn" type="button" class="py-2.5 rounded-xl bg-slate-100 text-[#0F172A] text-xs font-bold">Cancel</button>
+        <button type="submit" class="py-2.5 rounded-xl bg-[#0A66FF] hover:bg-[#0052D6] text-white text-xs font-bold shadow-sm">Save Name</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ======================================= -->
+  <!-- 4D. TRASH BOX MODAL (2-DAY AUTO-PURGE)  -->
+  <!-- ======================================= -->
+  <div id="trashModal" class="hidden fixed inset-0 z-[69] bg-slate-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+    <div class="bg-[#F3F5FA] w-full sm:max-w-xl h-[86dvh] sm:h-auto sm:max-h-[84vh] sm:rounded-[28px] rounded-t-[28px] flex flex-col overflow-hidden shadow-2xl animate-enter">
+      <div class="bg-white border-b border-slate-200/70 px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-base font-extrabold text-[#0F172A] flex items-center gap-2">
+            <i data-lucide="trash-2" class="w-4 h-4 text-[#E11D48]"></i>
+            Trash Box (2-Day Recovery)
+          </h2>
+          <p class="text-[11px] text-[#64748B]">Deleted items stay here for 2 days, then permanently delete automatically.</p>
+        </div>
+        <button type="button" id="closeTrashBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="px-4 py-2.5 bg-white border-b border-slate-100 flex items-center justify-between shrink-0">
+        <span id="trashSummaryText" class="text-xs font-bold text-[#64748B]">0 item(s) in Trash</span>
+        <button id="emptyTrashBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#E11D48] text-xs font-bold transition">
+          Empty Trash
+        </button>
+      </div>
+
+      <div id="trashList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ======================================= -->
+  <!-- 4C. iOS QUICK ATTENDANCE MODAL (z-80)   -->
+  <!-- ======================================= -->
+  <div id="quickAttendanceModal" class="hidden fixed inset-0 z-[80] flex flex-col safe-top safe-bottom no-print overflow-hidden h-dvh" style="background: radial-gradient(circle at 20% 10%, #E0ECFF 0%, transparent 45%), radial-gradient(circle at 80% 90%, #DCFCE7 0%, transparent 45%), linear-gradient(180deg, #F4F6FB 0%, #EBF0F8 100%);">
+    <!-- iOS Frosted Top Nav -->
+    <div class="px-3 sm:px-4 pt-3 pb-2.5 sm:pt-4 sm:pb-3 flex items-center justify-between gap-2 shrink-0 bg-white/75 backdrop-blur-xl border-b border-slate-200/70">
+      <button id="closeQuickAttBtn" type="button" class="px-3 py-1.5 rounded-full bg-slate-100/90 text-[#0F172A] text-xs font-bold flex items-center gap-1 active:scale-95 transition">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> Done
+      </button>
+      <div class="text-center min-w-0">
+        <div id="qaHeaderTitle" class="text-sm font-extrabold text-[#0F172A] truncate">Quick Attendance</div>
+        <div id="qaHeaderSubtitle" class="text-[11px] font-semibold text-[#64748B] truncate">Today</div>
+      </div>
+      <button id="qaPrintPdfTopBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#0F172A] text-white text-xs font-bold flex items-center gap-1 active:scale-95 transition shadow-sm" title="Print PDF Report">
+        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+        <span>PDF</span>
+      </button>
+    </div>
+
+    <!-- Progress Track -->
+    <div class="px-5 pt-3 pb-1 shrink-0 max-w-md w-full mx-auto">
+      <div class="flex items-center justify-between text-[11px] font-bold text-[#64748B] mb-1.5">
+        <span id="qaProgressLabel">Student 1 of 1</span>
+        <span id="qaMiniCounts" class="flex items-center gap-2">
+          <span class="text-emerald-600">P: 0</span>
+          <span class="text-[#E11D48]">A: 0</span>
+        </span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-white/90 overflow-hidden shadow-inner border border-slate-200/60">
+        <div id="qaProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#0A66FF] to-[#10B981] transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Center Card Stage (Mobile-Screen Fit) -->
+    <div class="flex-1 flex flex-col items-center justify-center px-3 sm:px-5 py-2 sm:py-3 overflow-y-auto">
+      <!-- Active Student Card -->
+      <div id="qaStudentCard" class="w-full max-w-sm bg-white/90 backdrop-blur-xl rounded-[28px] sm:rounded-[34px] border border-white shadow-2xl shadow-slate-900/10 p-4 sm:p-6 flex flex-col items-center text-center animate-enter">
+        <div id="qaAvatarWrap" class="w-20 h-20 sm:w-24 sm:h-24 rounded-[24px] sm:rounded-[28px] bg-gradient-to-br from-[#0A66FF] to-[#4F46E5] text-white font-extrabold text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-blue-600/20 overflow-hidden mb-3 sm:mb-4 border-4 border-white"></div>
+
+        <h2 id="qaStudentName" class="text-[22px] sm:text-[26px] leading-tight font-extrabold tracking-tight text-[#0F172A] break-words w-full">Student Name</h2>
+        <div id="qaStudentMeta" class="mt-1.5 sm:mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF4FF] text-[#0A66FF] text-xs font-bold">
+          Class — • Roll —
+        </div>
+
+        <div id="qaCurrentStatusBadge" class="mt-3 sm:mt-4 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-500">
+          Not Marked Yet
+        </div>
+
+        <!-- Big iOS A / P / LV Buttons -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-2.5 w-full mt-5 sm:mt-7">
+          <button id="qaMarkAbsentBtn" type="button" class="h-20 sm:h-24 rounded-[20px] sm:rounded-[24px] bg-gradient-to-b from-[#FF453A] to-[#E11D48] text-white shadow-xl shadow-rose-500/30 active:scale-95 transition flex flex-col items-center justify-center gap-1 border border-white/20">
+            <span class="text-2xl sm:text-3xl font-black leading-none tracking-tight">A</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider opacity-95">Absent</span>
+          </button>
+          <button id="qaMarkPresentBtn" type="button" class="h-20 sm:h-24 rounded-[20px] sm:rounded-[24px] bg-gradient-to-b from-[#34C759] to-[#10B981] text-white shadow-xl shadow-emerald-500/30 active:scale-95 transition flex flex-col items-center justify-center gap-1 border border-white/20">
+            <span class="text-2xl sm:text-3xl font-black leading-none tracking-tight">P</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider opacity-95">Present</span>
+          </button>
+          <button id="qaMarkLeaveBtn" type="button" class="h-20 sm:h-24 rounded-[20px] sm:rounded-[24px] bg-gradient-to-b from-[#3B82F6] to-[#2563EB] text-white shadow-xl shadow-blue-500/30 active:scale-95 transition flex flex-col items-center justify-center gap-1 border border-white/20">
+            <span class="text-xl sm:text-2xl font-black leading-none tracking-tight">LV</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider opacity-95">Leave</span>
+          </button>
+        </div>
+
+        <p class="mt-4 text-[11px] font-semibold text-[#94A3B8] flex items-center gap-1">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
+          Auto-saved instantly on tap
+        </p>
+      </div>
+
+      <!-- Summary / All Done Card -->
+      <div id="qaSummaryCard" class="hidden w-full max-w-sm bg-white/95 backdrop-blur-xl rounded-[34px] border border-white shadow-2xl shadow-slate-900/10 p-6 flex flex-col items-center text-center animate-enter">
+        <div class="w-16 h-16 rounded-[22px] bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 shadow-inner">
+          <i data-lucide="check-check" class="w-8 h-8"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-[#0F172A] tracking-tight">Attendance Saved!</h2>
+        <p id="qaSummarySubtitle" class="text-xs font-semibold text-[#64748B] mt-1">All students have been marked &amp; auto-saved.</p>
+
+        <div class="grid grid-cols-4 gap-2 w-full mt-5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-100 p-2.5">
+            <div class="text-[9px] font-bold uppercase text-slate-400">Total</div>
+            <div id="qaSumTotal" class="text-lg font-extrabold text-[#0F172A] mt-0.5">0</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-2.5">
+            <div class="text-[9px] font-bold uppercase text-emerald-600">Present</div>
+            <div id="qaSumPresent" class="text-lg font-extrabold text-emerald-600 mt-0.5">0</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-100 p-2.5">
+            <div class="text-[9px] font-bold uppercase text-[#E11D48]">Absent</div>
+            <div id="qaSumAbsent" class="text-lg font-extrabold text-[#E11D48] mt-0.5">0</div>
+          </div>
+          <div class="rounded-2xl bg-blue-50 border border-blue-100 p-2.5">
+            <div class="text-[9px] font-bold uppercase text-blue-600">Leave</div>
+            <div id="qaSumLeave" class="text-lg font-extrabold text-blue-600 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <button id="qaPrintPdfBigBtn" type="button" class="w-full mt-5 py-4 rounded-[22px] bg-[#0F172A] hover:bg-black text-white text-sm font-extrabold shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          Print PDF (Present, Absent &amp; Leave)
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5 w-full mt-3">
+          <button id="qaRestartBtn" type="button" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-[#0F172A] text-xs font-bold active:scale-95 transition">
+            Review Students
+          </button>
+          <button id="qaFinishCloseBtn" type="button" class="py-3 rounded-2xl bg-[#EEF4FF] hover:bg-blue-100 text-[#0A66FF] text-xs font-bold active:scale-95 transition">
+            Back to Vault
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom iOS Navigation Bar -->
+    <div class="px-5 pt-2.5 pb-6 shrink-0 bg-white/75 backdrop-blur-xl border-t border-slate-200/70">
+      <div class="max-w-sm mx-auto flex items-center justify-between gap-3">
+        <button id="qaPrevBtn" type="button" class="flex-1 py-3 rounded-2xl bg-white border border-slate-200 text-[#0F172A] text-xs font-bold shadow-sm active:scale-95 transition flex items-center justify-center gap-1 disabled:opacity-40">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+        </button>
+        <button id="qaShowSummaryBtn" type="button" class="px-4 py-3 rounded-2xl bg-[#EEF4FF] text-[#0A66FF] text-xs font-bold active:scale-95 transition">
+          Summary
+        </button>
+        <button id="qaNextBtn" type="button" class="flex-1 py-3 rounded-2xl bg-white border border-slate-200 text-[#0F172A] text-xs font-bold shadow-sm active:scale-95 transition flex items-center justify-center gap-1 disabled:opacity-40">
+          Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================= -->
   <!-- 5. ADD / EDIT STUDENT MODAL (z-70 - ALWAYS ABOVE DETAIL!) -->
   <!-- ======================================= -->
   <div id="studentFormModal" class="hidden fixed inset-0 z-[70] bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
-    <div class="bg-[#F3F5FA] w-full sm:max-w-2xl h-[95vh] sm:h-[92vh] sm:rounded-[28px] rounded-t-[28px] flex flex-col overflow-hidden shadow-2xl animate-enter">
+    <div class="bg-[#F3F5FA] w-full sm:max-w-2xl h-[95dvh] sm:h-[92vh] sm:rounded-[28px] rounded-t-[28px] flex flex-col overflow-hidden shadow-2xl animate-enter">
       <!-- Header -->
       <div class="bg-white border-b border-slate-200/70 px-5 py-3.5 flex items-center justify-between shrink-0">
         <button type="button" id="closeFormBtn" class="text-sm font-semibold text-[#64748B] hover:text-[#0F172A]">Cancel</button>
@@ -859,7 +1413,7 @@
   <!-- ======================================= -->
   <!-- 8. CONFIRM DIALOG (z-100)               -->
   <!-- ======================================= -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+  <div id="confirmModal" class="hidden fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-xs w-full p-5 text-center shadow-2xl animate-enter">
       <div class="w-12 h-12 rounded-2xl bg-rose-50 text-[#E11D48] flex items-center justify-center mx-auto mb-3">
         <i data-lucide="alert-triangle" class="w-6 h-6"></i>
@@ -876,2063 +1430,6 @@
   <!-- A4 PRINT AREA -->
   <div id="printArea" class="hidden"></div>
 
-  <script>
-    // =============================================
-    // CONSTANTS & STANDARD DOCUMENT SLOTS
-    // =============================================
-    const DOC_SLOTS = [
-      { key: "student_aadhaar_front", label: "Student Aadhaar (Front)", group: "Student" },
-      { key: "student_aadhaar_back", label: "Student Aadhaar (Back)", group: "Student" },
-      { key: "student_pan", label: "Student PAN Card", group: "Student" },
-      { key: "birth_certificate", label: "Birth Certificate", group: "Student" },
-      { key: "domicile_certificate", label: "Domicile Certificate", group: "Student" },
-      { key: "marksheet_tc", label: "Marksheet / TC", group: "Academic" },
-      { key: "father_aadhaar", label: "Father's Aadhaar / ID", group: "Father" },
-      { key: "father_pan", label: "Father's PAN Card", group: "Father" },
-      { key: "mother_aadhaar", label: "Mother's Aadhaar / ID", group: "Mother" },
-      { key: "mother_pan", label: "Mother's PAN Card", group: "Mother" }
-    ];
-
-    const TAB_ORDER = ["basic", "parents", "documents"];
-
-    const STORAGE_KEYS = {
-      pin: "sv_pin_hash_v1",
-      config: "sv_cloud_config_v1",
-      studentsFallback: "sv_students_fallback_v1"
-    };
-
-    function sanitizeTableName(name) {
-      const cleaned = (name || "students").trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
-      return cleaned || "students";
-    }
-
-    function buildSupabaseSqlSchema(tableName = "students") {
-      const t = sanitizeTableName(tableName);
-      return `-- Student Vault Full Auto-Setup Schema (safe to re-run)
-create table if not exists public.${t} (
-  id text primary key,
-  full_name text not null,
-  class_name text,
-  section text,
-  roll_no text,
-  dob text,
-  gender text,
-  blood_group text,
-  admission_no text,
-  admission_date text,
-  phone text,
-  email text,
-  aadhaar text,
-  pan text,
-  birth_cert_no text,
-  domicile_no text,
-  apaar_id text,
-  address text,
-  city text,
-  state text,
-  pincode text,
-  prev_school text,
-  father_name text,
-  father_phone text,
-  father_occupation text,
-  father_dob text,
-  father_aadhaar text,
-  father_pan text,
-  mother_name text,
-  mother_phone text,
-  mother_occupation text,
-  mother_dob text,
-  mother_aadhaar text,
-  mother_pan text,
-  guardian_name text,
-  guardian_phone text,
-  documents_count integer default 0,
-  face_photo text,
-  documents jsonb default '{}'::jsonb,
-  notes text,
-  payload jsonb not null,
-  updated_at timestamptz default now()
-);
-
--- Ensure all columns exist on previously created tables
-alter table public.${t} add column if not exists section text;
-alter table public.${t} add column if not exists roll_no text;
-alter table public.${t} add column if not exists dob text;
-alter table public.${t} add column if not exists gender text;
-alter table public.${t} add column if not exists blood_group text;
-alter table public.${t} add column if not exists admission_no text;
-alter table public.${t} add column if not exists admission_date text;
-alter table public.${t} add column if not exists phone text;
-alter table public.${t} add column if not exists email text;
-alter table public.${t} add column if not exists aadhaar text;
-alter table public.${t} add column if not exists pan text;
-alter table public.${t} add column if not exists birth_cert_no text;
-alter table public.${t} add column if not exists domicile_no text;
-alter table public.${t} add column if not exists apaar_id text;
-alter table public.${t} add column if not exists address text;
-alter table public.${t} add column if not exists city text;
-alter table public.${t} add column if not exists state text;
-alter table public.${t} add column if not exists pincode text;
-alter table public.${t} add column if not exists prev_school text;
-alter table public.${t} add column if not exists father_name text;
-alter table public.${t} add column if not exists father_phone text;
-alter table public.${t} add column if not exists father_occupation text;
-alter table public.${t} add column if not exists father_dob text;
-alter table public.${t} add column if not exists father_aadhaar text;
-alter table public.${t} add column if not exists father_pan text;
-alter table public.${t} add column if not exists mother_name text;
-alter table public.${t} add column if not exists mother_phone text;
-alter table public.${t} add column if not exists mother_occupation text;
-alter table public.${t} add column if not exists mother_dob text;
-alter table public.${t} add column if not exists mother_aadhaar text;
-alter table public.${t} add column if not exists mother_pan text;
-alter table public.${t} add column if not exists guardian_name text;
-alter table public.${t} add column if not exists guardian_phone text;
-alter table public.${t} add column if not exists documents_count integer default 0;
-alter table public.${t} add column if not exists face_photo text;
-alter table public.${t} add column if not exists documents jsonb default '{}'::jsonb;
-alter table public.${t} add column if not exists notes text;
-
-create index if not exists idx_${t}_full_name on public.${t} (full_name);
-create index if not exists idx_${t}_class_name on public.${t} (class_name);
-
-alter table public.${t} enable row level security;
-
-drop policy if exists "Allow vault access" on public.${t};
-create policy "Allow vault access"
-  on public.${t}
-  for all
-  using (true)
-  with check (true);`;
-    }
-
-    const SUPABASE_SQL_SCHEMA = buildSupabaseSqlSchema("students");
-
-    // =============================================
-    // STATE
-    // =============================================
-    let students = [];
-    let activeClassFilter = "ALL";
-    let searchQuery = "";
-    let selectedStudentId = null;
-    let activeDetailTab = "overview";
-    let currentFormTab = "basic";
-    let formFacePhoto = "";
-    let formDocs = {}; // key -> { label, dataUrl }
-    let activeDocTarget = null; // { key, label }
-    let supabaseClient = null;
-    let db = null;
-
-    // Camera state
-    let cameraStream = null;
-    let cameraFacing = "user";
-    let cameraTargetMode = "face"; // 'face' | 'doc'
-
-    // PIN state
-    let pinMode = "setup";
-    let pinBuffer = "";
-    let pinTempFirst = "";
-    let pendingStudentUnlockId = null;
-    let confirmCallback = null;
-
-    // =============================================
-    // SAFE STORAGE
-    // =============================================
-    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-
-    function hashPin(pin) {
-      let h = 2166136261;
-      const salted = "SV_SALT_2026::" + pin;
-      for (let i = 0; i < salted.length; i++) {
-        h ^= salted.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return "v1_" + (h >>> 0).toString(16);
-    }
-
-    function getCloudConfig() {
-      try {
-        const raw = lsGet(STORAGE_KEYS.config);
-        return raw ? JSON.parse(raw) : { url: "", key: "", table: "students", ghUser: "", ghSignedIn: false };
-      } catch (e) {
-        return { url: "", key: "", table: "students", ghUser: "", ghSignedIn: false };
-      }
-    }
-    function saveCloudConfig(cfg) { lsSet(STORAGE_KEYS.config, JSON.stringify(cfg)); }
-
-    function initIndexedDB() {
-      return new Promise((resolve) => {
-        try {
-          if (!window.indexedDB) { resolve(null); return; }
-          const req = indexedDB.open("StudentVaultDB", 1);
-          req.onupgradeneeded = (e) => {
-            const database = e.target.result;
-            if (!database.objectStoreNames.contains("students")) {
-              database.createObjectStore("students", { keyPath: "id" });
-            }
-          };
-          req.onsuccess = (e) => { db = e.target.result; resolve(db); };
-          req.onerror = () => resolve(null);
-        } catch (e) { resolve(null); }
-      });
-    }
-
-    async function loadAllStudents() {
-      if (db) {
-        return new Promise((resolve) => {
-          try {
-            const req = db.transaction("students", "readonly").objectStore("students").getAll();
-            req.onsuccess = () => resolve(req.result || []);
-            req.onerror = () => resolve([]);
-          } catch (e) { resolve([]); }
-        });
-      }
-      try {
-        const raw = lsGet(STORAGE_KEYS.studentsFallback);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) { return []; }
-    }
-
-    async function persistStudent(student) {
-      if (db) {
-        return new Promise((resolve) => {
-          try {
-            const tx = db.transaction("students", "readwrite");
-            tx.objectStore("students").put(student);
-            tx.oncomplete = () => resolve(true);
-            tx.onerror = () => resolve(false);
-          } catch (e) { resolve(false); }
-        });
-      }
-      try { lsSet(STORAGE_KEYS.studentsFallback, JSON.stringify(students)); } catch (e) {}
-      return true;
-    }
-
-    async function removeStudentRecord(id) {
-      if (db) {
-        return new Promise((resolve) => {
-          try {
-            const tx = db.transaction("students", "readwrite");
-            tx.objectStore("students").delete(id);
-            tx.oncomplete = () => resolve(true);
-            tx.onerror = () => resolve(false);
-          } catch (e) { resolve(false); }
-        });
-      }
-      try { lsSet(STORAGE_KEYS.studentsFallback, JSON.stringify(students)); } catch (e) {}
-      return true;
-    }
-
-    function createDemoStudents() {
-      return [
-        {
-          id: "stu_demo_1",
-          fullName: "Aarav Sharma",
-          className: "10th",
-          section: "A",
-          rollNo: "12",
-          dob: "2010-08-14",
-          gender: "Male",
-          bloodGroup: "O+",
-          admissionNo: "ADM-2024-101",
-          admissionDate: "2024-04-02",
-          phone: "+91 98123 45678",
-          email: "aarav.sharma@example.com",
-          aadhaar: "4512 8890 3214",
-          pan: "",
-          birthCertNo: "BC-HR-2010-4421",
-          domicileNo: "DOM-PNP-88921",
-          apaarId: "901245678123",
-          address: "House 42, Sector 11, Model Town",
-          city: "Panipat",
-          state: "Haryana",
-          pincode: "132103",
-          prevSchool: "City Public School",
-          notes: "Demo record — tap Edit to add face & document photos.",
-          facePhoto: "",
-          father: { name: "Rajesh Sharma", phone: "+91 98123 45001", occupation: "Textile Business", dob: "1982-05-19", aadhaar: "7781 4402 9103", pan: "ABCPS1234K" },
-          mother: { name: "Sunita Sharma", phone: "+91 98123 45002", occupation: "Homemaker", dob: "1985-11-08", aadhaar: "6620 9931 4418", pan: "DEFPS5678M" },
-          guardian: { name: "", phone: "" },
-          documents: {},
-          updatedAt: new Date().toISOString()
-        },
-        {
-          id: "stu_demo_2",
-          fullName: "Ananya Verma",
-          className: "8th",
-          section: "B",
-          rollNo: "07",
-          dob: "2012-03-22",
-          gender: "Female",
-          bloodGroup: "A+",
-          admissionNo: "ADM-2025-044",
-          admissionDate: "2025-04-05",
-          phone: "+91 98960 11223",
-          email: "ananya.verma@example.com",
-          aadhaar: "3390 1124 7782",
-          pan: "",
-          birthCertNo: "BC-HR-2012-1904",
-          domicileNo: "DOM-PNP-55210",
-          apaarId: "784512369852",
-          address: "18B, Green Park Colony, GT Road",
-          city: "Panipat",
-          state: "Haryana",
-          pincode: "132103",
-          prevSchool: "St. Mary Convent",
-          notes: "Demo record — upload real Aadhaar, PAN & certificate photos.",
-          facePhoto: "",
-          father: { name: "Vikram Verma", phone: "+91 98960 11200", occupation: "Accountant", dob: "1984-09-12", aadhaar: "8810 3456 7120", pan: "GHIPV9012B" },
-          mother: { name: "Neha Verma", phone: "+91 98960 11201", occupation: "Teacher", dob: "1987-01-30", aadhaar: "5543 2198 6601", pan: "JKLPV3456N" },
-          guardian: { name: "", phone: "" },
-          documents: {},
-          updatedAt: new Date().toISOString()
-        }
-      ];
-    }
-
-    // =============================================
-    // HELPERS
-    // =============================================
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    }
-
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toastContainer");
-      const el = document.createElement("div");
-      const bg = type === "error" ? "bg-[#E11D48]" : type === "success" ? "bg-[#0F172A]" : "bg-[#1E293B]";
-      const icon = type === "success" ? "check-circle-2" : type === "error" ? "alert-circle" : "info";
-      el.className = `${bg} text-white pointer-events-auto px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 animate-enter max-w-full`;
-      el.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span class="truncate">${escapeHtml(message)}</span>`;
-      container.appendChild(el);
-      if (window.lucide) lucide.createIcons({ root: el });
-      setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transition = "opacity 0.25s ease";
-        setTimeout(() => el.remove(), 260);
-      }, 2800);
-    }
-
-    function copyText(text, label = "Copied") {
-      if (!text) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          () => showToast(`${label} copied`, "success"),
-          () => fallbackCopy(text, label)
-        );
-      } else fallbackCopy(text, label);
-    }
-
-    function fallbackCopy(text, label) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.left = "-9999px";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); showToast(`${label} copied`, "success"); }
-      catch (e) { showToast("Could not copy", "error"); }
-      ta.remove();
-    }
-
-    function openConfirm(title, message, okLabel, onConfirm) {
-      document.getElementById("confirmTitle").textContent = title;
-      document.getElementById("confirmMessage").textContent = message;
-      document.getElementById("confirmOkBtn").textContent = okLabel || "Confirm";
-      confirmCallback = onConfirm;
-      document.getElementById("confirmModal").classList.remove("hidden");
-    }
-
-    // Bulletproof image loader: compresses when possible, falls back directly to raw DataURL
-    function readImageFileSafe(file, maxDim = 1280, quality = 0.8) {
-      return new Promise((resolve, reject) => {
-        if (!file) { reject(new Error("No file")); return; }
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Failed to read file"));
-        reader.onload = (ev) => {
-          const rawDataUrl = ev.target.result;
-          if (!rawDataUrl) { reject(new Error("Empty file")); return; }
-          try {
-            const img = new Image();
-            img.onerror = () => resolve(rawDataUrl); // Fallback to raw DataURL if canvas decode fails
-            img.onload = () => {
-              try {
-                let w = img.naturalWidth || img.width;
-                let h = img.naturalHeight || img.height;
-                if (!w || !h) { resolve(rawDataUrl); return; }
-                if (w > maxDim || h > maxDim) {
-                  if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                  else { w = Math.round((w * maxDim) / h); h = maxDim; }
-                }
-                const canvas = document.createElement("canvas");
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext("2d");
-                ctx.fillStyle = "#FFFFFF";
-                ctx.fillRect(0, 0, w, h);
-                ctx.drawImage(img, 0, 0, w, h);
-                const compressed = canvas.toDataURL("image/jpeg", quality);
-                resolve(compressed && compressed.length > 50 ? compressed : rawDataUrl);
-              } catch (e) {
-                resolve(rawDataUrl);
-              }
-            };
-            img.src = rawDataUrl;
-          } catch (e) {
-            resolve(rawDataUrl);
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function getInitials(name) {
-      const parts = (name || "ST").trim().split(/\s+/);
-      return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "S";
-    }
-
-    function countDocs(s) {
-      if (!s || !s.documents) return 0;
-      return Object.values(s.documents).filter(d => d && d.dataUrl).length;
-    }
-
-    function formatDateNice(iso) {
-      if (!iso) return "—";
-      try {
-        const d = new Date(iso + "T00:00:00");
-        return isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-      } catch (e) { return iso; }
-    }
-
-    // =============================================
-    // LIVE CAMERA MODAL (with graceful fallback)
-    // =============================================
-    async function openCameraModal(mode, docTarget = null) {
-      cameraTargetMode = mode;
-      if (docTarget) activeDocTarget = docTarget;
-      document.getElementById("cameraTitle").textContent = mode === "face" ? "Capture Student Face Photo" : `Capture: ${docTarget?.label || "Document"}`;
-      document.getElementById("cameraModal").classList.remove("hidden");
-      await startCameraStream();
-    }
-
-    async function startCameraStream() {
-      stopCameraStream();
-      const video = document.getElementById("cameraVideo");
-      const fallback = document.getElementById("cameraFallbackMsg");
-      const snapBtn = document.getElementById("snapPhotoBtn");
-      video.classList.remove("hidden");
-      fallback.classList.add("hidden");
-      snapBtn.disabled = false;
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        video.classList.add("hidden");
-        fallback.classList.remove("hidden");
-        snapBtn.disabled = true;
-        return;
-      }
-
-      try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: cameraFacing, width: { ideal: 1280 }, height: { ideal: 960 } },
-          audio: false
-        });
-        video.srcObject = cameraStream;
-      } catch (e) {
-        video.classList.add("hidden");
-        fallback.classList.remove("hidden");
-        snapBtn.disabled = true;
-      }
-    }
-
-    function stopCameraStream() {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(t => t.stop());
-        cameraStream = null;
-      }
-      const video = document.getElementById("cameraVideo");
-      if (video) video.srcObject = null;
-    }
-
-    function closeCameraModal() {
-      stopCameraStream();
-      document.getElementById("cameraModal").classList.add("hidden");
-    }
-
-    function snapFromCamera() {
-      const video = document.getElementById("cameraVideo");
-      if (!video || !video.videoWidth) {
-        showToast("Camera not ready yet", "error");
-        return;
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-
-      if (cameraTargetMode === "face") {
-        formFacePhoto = dataUrl;
-        updateFacePreview();
-        showToast("Face photo captured!", "success");
-      } else if (activeDocTarget) {
-        formDocs[activeDocTarget.key] = { label: activeDocTarget.label, dataUrl };
-        renderDocSlots();
-        updateFormDocsBadge();
-        showToast(`${activeDocTarget.label} captured!`, "success");
-      }
-      closeCameraModal();
-    }
-
-    // =============================================
-    // PIN ENGINE
-    // =============================================
-    function showPinScreen(mode, targetStudent = null) {
-      pinMode = mode;
-      pinBuffer = "";
-      document.getElementById("pinErrorText").textContent = "";
-      const title = document.getElementById("pinTitle");
-      const sub = document.getElementById("pinSubtitle");
-      const badge = document.getElementById("pinTargetBadge");
-      const cancelLabel = document.getElementById("pinCancelLabel");
-
-      badge.classList.add("hidden");
-      cancelLabel.textContent = "Clear";
-
-      if (mode === "setup") {
-        title.textContent = "Set Your Vault PIN";
-        sub.textContent = "Create a 4-digit PIN to protect student profiles and identity documents.";
-      } else if (mode === "setup_confirm") {
-        title.textContent = "Confirm Your PIN";
-        sub.textContent = "Re-enter the same 4-digit PIN to unlock your vault.";
-        cancelLabel.textContent = "Restart";
-      } else if (mode === "unlock_app") {
-        title.textContent = "Enter Vault PIN";
-        sub.textContent = "Enter your 4-digit PIN to access Student Vault.";
-      } else if (mode === "unlock_student") {
-        pendingStudentUnlockId = targetStudent ? targetStudent.id : null;
-        title.textContent = "Verify Identity";
-        sub.textContent = "Re-enter your main PIN to open this student's confidential record.";
-        badge.classList.remove("hidden");
-        document.getElementById("pinTargetName").textContent = targetStudent ? targetStudent.fullName : "Student";
-        cancelLabel.textContent = "Cancel";
-      } else if (mode === "change_verify") {
-        title.textContent = "Enter Current PIN";
-        sub.textContent = "Verify your existing 4-digit PIN before changing it.";
-        cancelLabel.textContent = "Cancel";
-      } else if (mode === "change_new") {
-        title.textContent = "Set New PIN";
-        sub.textContent = "Choose a new 4-digit PIN for your vault.";
-        cancelLabel.textContent = "Cancel";
-      } else if (mode === "change_confirm") {
-        title.textContent = "Confirm New PIN";
-        sub.textContent = "Re-enter your new 4-digit PIN to save.";
-        cancelLabel.textContent = "Cancel";
-      }
-
-      updatePinDots();
-      document.getElementById("pinOverlay").classList.remove("hidden");
-    }
-
-    function updatePinDots(isError = false) {
-      document.querySelectorAll("#pinDotsRow .pin-dot").forEach((dot, idx) => {
-        dot.classList.remove("filled", "error");
-        if (isError) dot.classList.add("error");
-        else if (idx < pinBuffer.length) dot.classList.add("filled");
-      });
-    }
-
-    function triggerPinError(msg) {
-      const row = document.getElementById("pinDotsRow");
-      document.getElementById("pinErrorText").textContent = msg;
-      updatePinDots(true);
-      row.classList.remove("animate-shake");
-      void row.offsetWidth;
-      row.classList.add("animate-shake");
-      setTimeout(() => { pinBuffer = ""; updatePinDots(false); }, 420);
-    }
-
-    function handlePinDigit(digit) {
-      if (document.getElementById("pinOverlay").classList.contains("hidden")) return;
-      if (pinBuffer.length >= 4) return;
-      document.getElementById("pinErrorText").textContent = "";
-      pinBuffer += digit;
-      updatePinDots();
-      if (pinBuffer.length === 4) setTimeout(evaluatePinEntry, 130);
-    }
-
-    function evaluatePinEntry() {
-      const savedHash = lsGet(STORAGE_KEYS.pin);
-      if (pinMode === "setup") {
-        pinTempFirst = pinBuffer;
-        showPinScreen("setup_confirm");
-      } else if (pinMode === "setup_confirm") {
-        if (pinBuffer === pinTempFirst) {
-          lsSet(STORAGE_KEYS.pin, hashPin(pinBuffer));
-          document.getElementById("pinOverlay").classList.add("hidden");
-          document.getElementById("mainApp").classList.remove("hidden");
-          showToast("PIN set & Vault unlocked", "success");
-          renderAll();
-        } else triggerPinError("PINs do not match. Try again.");
-      } else if (pinMode === "unlock_app") {
-        if (hashPin(pinBuffer) === savedHash) {
-          document.getElementById("pinOverlay").classList.add("hidden");
-          document.getElementById("mainApp").classList.remove("hidden");
-          renderAll();
-        } else triggerPinError("Incorrect PIN. Please try again.");
-      } else if (pinMode === "unlock_student") {
-        if (hashPin(pinBuffer) === savedHash) {
-          document.getElementById("pinOverlay").classList.add("hidden");
-          const stu = students.find(s => s.id === pendingStudentUnlockId);
-          pendingStudentUnlockId = null;
-          if (stu) openStudentDetail(stu, "overview");
-        } else triggerPinError("Incorrect PIN. Access denied.");
-      } else if (pinMode === "change_verify") {
-        if (hashPin(pinBuffer) === savedHash) showPinScreen("change_new");
-        else triggerPinError("Current PIN is incorrect.");
-      } else if (pinMode === "change_new") {
-        pinTempFirst = pinBuffer;
-        showPinScreen("change_confirm");
-      } else if (pinMode === "change_confirm") {
-        if (pinBuffer === pinTempFirst) {
-          lsSet(STORAGE_KEYS.pin, hashPin(pinBuffer));
-          document.getElementById("pinOverlay").classList.add("hidden");
-          showToast("Vault PIN updated", "success");
-        } else triggerPinError("New PINs do not match.");
-      }
-    }
-
-    // =============================================
-    // RENDER DASHBOARD
-    // =============================================
-    function renderAll() {
-      document.getElementById("statStudents").textContent = students.length;
-      document.getElementById("statDocs").textContent = students.reduce((a, s) => a + countDocs(s), 0);
-      renderClassFilters();
-      renderStudentList();
-      updateCloudStatusUI();
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function renderClassFilters() {
-      const classes = Array.from(new Set(students.map(s => (s.className || "").trim()).filter(Boolean))).sort();
-      const row = document.getElementById("classFilterRow");
-      const allPills = ["ALL", ...classes];
-      row.innerHTML = allPills.map(cls => {
-        const active = activeClassFilter === cls;
-        const label = cls === "ALL" ? `All (${students.length})` : `Class ${cls}`;
-        return `<button type="button" data-class="${escapeHtml(cls)}" class="class-pill px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${active ? "bg-[#0F172A] text-white shadow-sm" : "bg-white text-[#64748B] border border-slate-200/80 hover:bg-slate-50"}">${escapeHtml(label)}</button>`;
-      }).join("");
-      row.querySelectorAll(".class-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeClassFilter = btn.dataset.class;
-          renderClassFilters();
-          renderStudentList();
-        });
-      });
-    }
-
-    function getFilteredStudents() {
-      const q = searchQuery.trim().toLowerCase();
-      return students.filter(s => {
-        if (activeClassFilter !== "ALL" && (s.className || "").trim() !== activeClassFilter) return false;
-        if (!q) return true;
-        return [s.fullName, s.className, s.section, s.rollNo, s.phone, s.aadhaar, s.pan, s.admissionNo, s.city, s.father?.name, s.mother?.name]
-          .filter(Boolean).join(" ").toLowerCase().includes(q);
-      });
-    }
-
-    function renderStudentList() {
-      const list = document.getElementById("studentList");
-      const empty = document.getElementById("emptyState");
-      const filtered = getFilteredStudents();
-
-      document.getElementById("listHeading").textContent = searchQuery.trim()
-        ? `Search Results (${filtered.length})`
-        : activeClassFilter === "ALL"
-          ? `All Students (${filtered.length})`
-          : `Class ${activeClassFilter} (${filtered.length})`;
-
-      if (filtered.length === 0) {
-        list.innerHTML = "";
-        empty.classList.remove("hidden");
-        return;
-      }
-      empty.classList.add("hidden");
-
-      const gradients = [
-        "from-blue-600 to-indigo-600",
-        "from-violet-600 to-purple-600",
-        "from-emerald-500 to-teal-600",
-        "from-sky-500 to-blue-600"
-      ];
-
-      list.innerHTML = filtered.map((s, idx) => {
-        const docsCount = countDocs(s);
-        const pct = Math.min(100, Math.round((docsCount / DOC_SLOTS.length) * 100));
-        const grad = gradients[idx % gradients.length];
-        const avatarHtml = s.facePhoto
-          ? `<img src="${s.facePhoto}" alt="${escapeHtml(s.fullName)}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0" />`
-          : `<div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${grad} text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-sm">${escapeHtml(getInitials(s.fullName))}</div>`;
-
-        return `
-          <button type="button" data-student-id="${escapeHtml(s.id)}" class="student-card ios-card p-3.5 text-left hover:border-blue-300 hover:-translate-y-0.5 active:scale-[0.985] transition flex items-center gap-3.5 w-full">
-            ${avatarHtml}
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-extrabold text-[#0F172A] truncate">${escapeHtml(s.fullName)}</h3>
-                <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
-                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                </span>
-              </div>
-              <div class="text-xs text-[#64748B] font-medium mt-0.5 truncate">
-                Class ${escapeHtml(s.className || "—")}${s.section ? "-" + escapeHtml(s.section) : ""}
-                ${s.rollNo ? ` • Roll ${escapeHtml(s.rollNo)}` : ""}
-              </div>
-              <div class="flex items-center gap-2 mt-2.5">
-                <div class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div class="h-full rounded-full ${docsCount >= 6 ? "bg-emerald-500" : "bg-[#0A66FF]"}" style="width:${Math.max(pct, docsCount > 0 ? 12 : 0)}%"></div>
-                </div>
-                <span class="text-[11px] font-bold ${docsCount > 0 ? "text-[#0A66FF]" : "text-slate-400"} shrink-0">${docsCount}/${DOC_SLOTS.length} Docs</span>
-              </div>
-            </div>
-          </button>
-        `;
-      }).join("");
-
-      list.querySelectorAll(".student-card").forEach(card => {
-        card.addEventListener("click", () => {
-          const stu = students.find(x => x.id === card.dataset.studentId);
-          if (stu) showPinScreen("unlock_student", stu);
-        });
-      });
-      if (window.lucide) lucide.createIcons({ root: list });
-    }
-
-    // =============================================
-    // FORM LOGIC (ADD / EDIT + PHOTO UPLOADS)
-    // =============================================
-    function switchFormTab(tabName) {
-      currentFormTab = tabName;
-      document.querySelectorAll(".form-section").forEach(sec => sec.classList.add("hidden"));
-      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
-      document.querySelectorAll(".form-tab").forEach(btn => {
-        const active = btn.dataset.tab === tabName;
-        btn.className = active
-          ? "form-tab px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0A66FF] text-white whitespace-nowrap shadow-sm flex items-center gap-1.5 transition"
-          : "form-tab px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-[#64748B] whitespace-nowrap hover:bg-slate-200 flex items-center gap-1.5 transition";
-      });
-      const idx = TAB_ORDER.indexOf(tabName);
-      document.getElementById("formPrevBtn").classList.toggle("hidden", idx === 0);
-      document.getElementById("formNextBtn").classList.toggle("hidden", idx === TAB_ORDER.length - 1);
-    }
-
-    function updateFormDocsBadge() {
-      const n = Object.values(formDocs).filter(d => d && d.dataUrl).length;
-      document.getElementById("formDocsBadge").textContent = n;
-    }
-
-    function updateFacePreview() {
-      const img = document.getElementById("facePreviewImg");
-      const ph = document.getElementById("facePlaceholder");
-      const rm = document.getElementById("removeFaceBtn");
-      if (formFacePhoto) {
-        img.src = formFacePhoto;
-        img.classList.remove("hidden");
-        ph.classList.add("hidden");
-        rm.classList.remove("hidden");
-      } else {
-        img.src = "";
-        img.classList.add("hidden");
-        ph.classList.remove("hidden");
-        rm.classList.add("hidden");
-      }
-    }
-
-    function renderDocSlots() {
-      const grid = document.getElementById("docSlotsGrid");
-      grid.innerHTML = DOC_SLOTS.map(slot => buildDocSlotHtml(slot.key, slot.label, slot.group, false)).join("");
-      attachDocSlotEvents(grid);
-
-      const customGrid = document.getElementById("customDocSlotsGrid");
-      const standardKeys = new Set(DOC_SLOTS.map(s => s.key));
-      const customEntries = Object.entries(formDocs).filter(([k]) => !standardKeys.has(k));
-      customGrid.innerHTML = customEntries.map(([key, obj]) => buildDocSlotHtml(key, obj.label, "Custom", true)).join("");
-      attachDocSlotEvents(customGrid);
-
-      updateFormDocsBadge();
-      if (window.lucide) {
-        lucide.createIcons({ root: grid });
-        lucide.createIcons({ root: customGrid });
-      }
-    }
-
-    function buildDocSlotHtml(key, label, group, isCustom) {
-      const doc = formDocs[key];
-      const hasImg = doc && doc.dataUrl;
-      return `
-        <div class="doc-dropzone rounded-2xl border-2 ${hasImg ? "border-emerald-300 bg-emerald-50/50" : "border-dashed border-slate-200 bg-slate-50/70"} p-3 flex flex-col gap-2.5 transition" data-key="${escapeHtml(key)}" data-label="${escapeHtml(label)}">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(group)}</div>
-              <div class="text-xs font-extrabold text-[#0F172A] truncate">${escapeHtml(label)}</div>
-            </div>
-            ${isCustom ? `<button type="button" data-delete-slot="${escapeHtml(key)}" class="p-1 text-[#E11D48] hover:bg-rose-100 rounded-lg"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ""}
-          </div>
-          ${hasImg ? `
-            <div class="relative h-32 rounded-xl overflow-hidden bg-white border border-slate-200 shadow-sm">
-              <img src="${doc.dataUrl}" alt="${escapeHtml(label)}" class="w-full h-full object-cover cursor-pointer doc-preview-trigger" data-key="${escapeHtml(key)}" />
-            </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" class="doc-upload-btn py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-[#0A66FF]" data-key="${escapeHtml(key)}" data-label="${escapeHtml(label)}">Replace</button>
-              <button type="button" class="doc-cam-btn py-1.5 rounded-lg bg-[#EEF4FF] text-[11px] font-bold text-[#0A66FF]" data-key="${escapeHtml(key)}" data-label="${escapeHtml(label)}">Camera</button>
-              <button type="button" data-clear-doc="${escapeHtml(key)}" class="py-1.5 rounded-lg bg-rose-50 text-[#E11D48] text-[11px] font-bold">Clear</button>
-            </div>
-          ` : `
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" class="doc-upload-btn h-16 rounded-xl bg-white border border-slate-200 hover:border-[#0A66FF] hover:bg-[#EEF4FF]/50 transition flex flex-col items-center justify-center gap-1 text-[#0A66FF]" data-key="${escapeHtml(key)}" data-label="${escapeHtml(label)}">
-                <i data-lucide="upload" class="w-4 h-4"></i>
-                <span class="text-[11px] font-bold">Upload</span>
-              </button>
-              <button type="button" class="doc-cam-btn h-16 rounded-xl bg-white border border-slate-200 hover:border-[#0A66FF] hover:bg-[#EEF4FF]/50 transition flex flex-col items-center justify-center gap-1 text-slate-700" data-key="${escapeHtml(key)}" data-label="${escapeHtml(label)}">
-                <i data-lucide="camera" class="w-4 h-4"></i>
-                <span class="text-[11px] font-bold">Camera</span>
-              </button>
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    function attachDocSlotEvents(container) {
-      container.querySelectorAll(".doc-upload-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeDocTarget = { key: btn.dataset.key, label: btn.dataset.label };
-          const input = document.getElementById("sharedDocFileInput");
-          input.value = "";
-          input.click();
-        });
-      });
-
-      container.querySelectorAll(".doc-cam-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          openCameraModal("doc", { key: btn.dataset.key, label: btn.dataset.label });
-        });
-      });
-
-      container.querySelectorAll("[data-clear-doc]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const k = btn.dataset.clearDoc;
-          if (formDocs[k]) formDocs[k].dataUrl = "";
-          renderDocSlots();
-        });
-      });
-
-      container.querySelectorAll("[data-delete-slot]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          delete formDocs[btn.dataset.deleteSlot];
-          renderDocSlots();
-        });
-      });
-
-      container.querySelectorAll(".doc-preview-trigger").forEach(img => {
-        img.addEventListener("click", () => {
-          const d = formDocs[img.dataset.key];
-          if (d && d.dataUrl) openLightbox(d.label, d.dataUrl);
-        });
-      });
-
-      // Drag & drop support on every doc slot
-      container.querySelectorAll(".doc-dropzone").forEach(zone => {
-        zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("dropzone-active"); });
-        zone.addEventListener("dragleave", () => zone.classList.remove("dropzone-active"));
-        zone.addEventListener("drop", async (e) => {
-          e.preventDefault();
-          zone.classList.remove("dropzone-active");
-          const file = e.dataTransfer?.files?.[0];
-          if (!file) return;
-          try {
-            const dataUrl = await readImageFileSafe(file, 1400, 0.8);
-            formDocs[zone.dataset.key] = { label: zone.dataset.label, dataUrl };
-            renderDocSlots();
-            showToast(`${zone.dataset.label} attached!`, "success");
-          } catch (err) {
-            showToast("Could not load dropped image", "error");
-          }
-        });
-      });
-    }
-
-    function openAddEditModal(student = null, startTab = "basic") {
-      document.getElementById("studentForm").reset();
-      if (student) {
-        document.getElementById("formModalTitle").textContent = "Edit Student";
-        document.getElementById("editingStudentId").value = student.id;
-        document.getElementById("sFullName").value = student.fullName || "";
-        document.getElementById("sClass").value = student.className || "";
-        document.getElementById("sSection").value = student.section || "";
-        document.getElementById("sRollNo").value = student.rollNo || "";
-        document.getElementById("sDob").value = student.dob || "";
-        document.getElementById("sGender").value = student.gender || "";
-        document.getElementById("sBloodGroup").value = student.bloodGroup || "";
-        document.getElementById("sAdmissionNo").value = student.admissionNo || "";
-        document.getElementById("sAdmissionDate").value = student.admissionDate || "";
-        document.getElementById("sPhone").value = student.phone || "";
-        document.getElementById("sEmail").value = student.email || "";
-        document.getElementById("sAadhaar").value = student.aadhaar || "";
-        document.getElementById("sPan").value = student.pan || "";
-        document.getElementById("sBirthCertNo").value = student.birthCertNo || "";
-        document.getElementById("sDomicileNo").value = student.domicileNo || "";
-        document.getElementById("sApaarId").value = student.apaarId || "";
-        document.getElementById("sAddress").value = student.address || "";
-        document.getElementById("sCity").value = student.city || "";
-        document.getElementById("sState").value = student.state || "";
-        document.getElementById("sPincode").value = student.pincode || "";
-        document.getElementById("sPrevSchool").value = student.prevSchool || "";
-        document.getElementById("sNotes").value = student.notes || "";
-
-        document.getElementById("fName").value = student.father?.name || "";
-        document.getElementById("fPhone").value = student.father?.phone || "";
-        document.getElementById("fOccupation").value = student.father?.occupation || "";
-        document.getElementById("fDob").value = student.father?.dob || "";
-        document.getElementById("fAadhaar").value = student.father?.aadhaar || "";
-        document.getElementById("fPan").value = student.father?.pan || "";
-
-        document.getElementById("mName").value = student.mother?.name || "";
-        document.getElementById("mPhone").value = student.mother?.phone || "";
-        document.getElementById("mOccupation").value = student.mother?.occupation || "";
-        document.getElementById("mDob").value = student.mother?.dob || "";
-        document.getElementById("mAadhaar").value = student.mother?.aadhaar || "";
-        document.getElementById("mPan").value = student.mother?.pan || "";
-
-        document.getElementById("gName").value = student.guardian?.name || "";
-        document.getElementById("gPhone").value = student.guardian?.phone || "";
-
-        formFacePhoto = student.facePhoto || "";
-        formDocs = JSON.parse(JSON.stringify(student.documents || {}));
-      } else {
-        document.getElementById("formModalTitle").textContent = "Add New Student";
-        document.getElementById("editingStudentId").value = "";
-        formFacePhoto = "";
-        formDocs = {};
-      }
-
-      switchFormTab(startTab);
-      updateFacePreview();
-      renderDocSlots();
-      document.getElementById("studentFormModal").classList.remove("hidden");
-      if (window.lucide) lucide.createIcons({ root: document.getElementById("studentFormModal") });
-    }
-
-    async function handleSaveStudent(e) {
-      if (e) e.preventDefault();
-      const fullName = document.getElementById("sFullName").value.trim();
-      const className = document.getElementById("sClass").value.trim();
-      if (!fullName) { switchFormTab("basic"); document.getElementById("sFullName").focus(); showToast("Please enter student's full name", "error"); return; }
-      if (!className) { switchFormTab("basic"); document.getElementById("sClass").focus(); showToast("Please enter student's class", "error"); return; }
-
-      const existingId = document.getElementById("editingStudentId").value;
-      const id = existingId || "stu_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-
-      const cleanDocs = {};
-      Object.entries(formDocs).forEach(([k, v]) => { if (v && v.dataUrl) cleanDocs[k] = v; });
-
-      const studentObj = {
-        id, fullName, className,
-        section: document.getElementById("sSection").value.trim(),
-        rollNo: document.getElementById("sRollNo").value.trim(),
-        dob: document.getElementById("sDob").value,
-        gender: document.getElementById("sGender").value,
-        bloodGroup: document.getElementById("sBloodGroup").value,
-        admissionNo: document.getElementById("sAdmissionNo").value.trim(),
-        admissionDate: document.getElementById("sAdmissionDate").value,
-        phone: document.getElementById("sPhone").value.trim(),
-        email: document.getElementById("sEmail").value.trim(),
-        aadhaar: document.getElementById("sAadhaar").value.trim(),
-        pan: document.getElementById("sPan").value.trim().toUpperCase(),
-        birthCertNo: document.getElementById("sBirthCertNo").value.trim(),
-        domicileNo: document.getElementById("sDomicileNo").value.trim(),
-        apaarId: document.getElementById("sApaarId").value.trim(),
-        address: document.getElementById("sAddress").value.trim(),
-        city: document.getElementById("sCity").value.trim(),
-        state: document.getElementById("sState").value.trim(),
-        pincode: document.getElementById("sPincode").value.trim(),
-        prevSchool: document.getElementById("sPrevSchool").value.trim(),
-        notes: document.getElementById("sNotes").value.trim(),
-        facePhoto: formFacePhoto,
-        father: {
-          name: document.getElementById("fName").value.trim(),
-          phone: document.getElementById("fPhone").value.trim(),
-          occupation: document.getElementById("fOccupation").value.trim(),
-          dob: document.getElementById("fDob").value,
-          aadhaar: document.getElementById("fAadhaar").value.trim(),
-          pan: document.getElementById("fPan").value.trim().toUpperCase()
-        },
-        mother: {
-          name: document.getElementById("mName").value.trim(),
-          phone: document.getElementById("mPhone").value.trim(),
-          occupation: document.getElementById("mOccupation").value.trim(),
-          dob: document.getElementById("mDob").value,
-          aadhaar: document.getElementById("mAadhaar").value.trim(),
-          pan: document.getElementById("mPan").value.trim().toUpperCase()
-        },
-        guardian: {
-          name: document.getElementById("gName").value.trim(),
-          phone: document.getElementById("gPhone").value.trim()
-        },
-        documents: cleanDocs,
-        updatedAt: new Date().toISOString()
-      };
-
-      const idx = students.findIndex(s => s.id === id);
-      if (idx >= 0) students[idx] = studentObj;
-      else students.unshift(studentObj);
-
-      await persistStudent(studentObj);
-      document.getElementById("studentFormModal").classList.add("hidden");
-      renderAll();
-      showToast(existingId ? "Changes saved!" : "Student added to vault!", "success");
-
-      if (selectedStudentId === id && !document.getElementById("detailModal").classList.contains("hidden")) {
-        openStudentDetail(studentObj, activeDetailTab);
-      }
-
-      if (supabaseClient) syncSingleStudentToSupabase(studentObj);
-    }
-
-    // =============================================
-    // STUDENT DETAIL VAULT VIEW
-    // =============================================
-    function infoRow(label, value, copyable = false) {
-      const display = value ? escapeHtml(value) : "—";
-      const copyBtn = (copyable && value)
-        ? `<button type="button" class="copy-val-btn ml-2 p-1 rounded-md text-[#0A66FF] hover:bg-[#EEF4FF]" data-copy="${escapeHtml(value)}" data-label="${escapeHtml(label)}"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>`
-        : "";
-      return `
-        <div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-b-0 gap-3">
-          <span class="text-xs font-medium text-[#64748B] shrink-0">${escapeHtml(label)}</span>
-          <div class="flex items-center min-w-0 justify-end">
-            <span class="text-xs font-bold text-[#0F172A] text-right break-all">${display}</span>
-            ${copyBtn}
-          </div>
-        </div>
-      `;
-    }
-
-    function openStudentDetail(s, tab = "overview") {
-      selectedStudentId = s.id;
-      activeDetailTab = tab;
-      const docEntries = Object.entries(s.documents || {}).filter(([, v]) => v && v.dataUrl);
-
-      const avatarHtml = s.facePhoto
-        ? `<img src="${s.facePhoto}" alt="${escapeHtml(s.fullName)}" class="w-20 h-20 rounded-2xl object-cover border-2 border-white shadow-lg cursor-pointer detail-face-preview shrink-0" />`
-        : `<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#0A66FF] to-[#4F46E5] text-white font-extrabold text-2xl flex items-center justify-center shadow-lg shrink-0">${escapeHtml(getInitials(s.fullName))}</div>`;
-
-      const segBtn = (id, label) => {
-        const active = tab === id;
-        return `<button type="button" class="detail-tab-btn flex-1 py-2 rounded-xl text-xs font-bold transition ${active ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B] hover:text-[#0F172A]"}" data-tab="${id}">${label}</button>`;
-      };
-
-      let bodyHtml = "";
-      if (tab === "overview") {
-        bodyHtml = `
-          <div class="ios-card p-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">Student Profile & IDs</h3>
-            ${infoRow("Date of Birth", formatDateNice(s.dob))}
-            ${infoRow("Gender", s.gender)}
-            ${infoRow("Blood Group", s.bloodGroup)}
-            ${infoRow("Phone", s.phone, true)}
-            ${infoRow("Email", s.email, true)}
-            ${infoRow("Aadhaar Number", s.aadhaar, true)}
-            ${infoRow("PAN Number", s.pan, true)}
-            ${infoRow("Birth Cert. No.", s.birthCertNo, true)}
-            ${infoRow("Domicile Cert. No.", s.domicileNo, true)}
-            ${infoRow("APAAR / ABC ID", s.apaarId, true)}
-            ${infoRow("Admission Date", formatDateNice(s.admissionDate))}
-            ${infoRow("Address", [s.address, s.city, s.state, s.pincode].filter(Boolean).join(", "))}
-            ${s.prevSchool ? infoRow("Previous School", s.prevSchool) : ""}
-            ${s.notes ? infoRow("Notes", s.notes) : ""}
-          </div>`;
-      } else if (tab === "parents") {
-        bodyHtml = `
-          <div class="ios-card p-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">Father's Details</h3>
-            ${infoRow("Name", s.father?.name)}
-            ${infoRow("Phone", s.father?.phone, true)}
-            ${infoRow("Occupation", s.father?.occupation)}
-            ${infoRow("Date of Birth", formatDateNice(s.father?.dob))}
-            ${infoRow("Aadhaar Number", s.father?.aadhaar, true)}
-            ${infoRow("PAN Number", s.father?.pan, true)}
-          </div>
-          <div class="ios-card p-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">Mother's Details</h3>
-            ${infoRow("Name", s.mother?.name)}
-            ${infoRow("Phone", s.mother?.phone, true)}
-            ${infoRow("Occupation", s.mother?.occupation)}
-            ${infoRow("Date of Birth", formatDateNice(s.mother?.dob))}
-            ${infoRow("Aadhaar Number", s.mother?.aadhaar, true)}
-            ${infoRow("PAN Number", s.mother?.pan, true)}
-          </div>
-          ${(s.guardian?.name || s.guardian?.phone) ? `
-            <div class="ios-card p-4">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">Guardian</h3>
-              ${infoRow("Name", s.guardian?.name)}
-              ${infoRow("Phone", s.guardian?.phone, true)}
-            </div>` : ""}`;
-      } else {
-        bodyHtml = `
-          <div class="ios-card p-4">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B]">Uploaded Documents (${docEntries.length})</h3>
-              <button type="button" id="quickUploadDocsBtn" class="px-3 py-1.5 rounded-xl bg-[#0A66FF] text-white text-xs font-bold flex items-center gap-1 hover:bg-[#0052D6] transition">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add / Edit Photos
-              </button>
-            </div>
-            ${docEntries.length ? `
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                ${docEntries.map(([, doc]) => `
-                  <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
-                    <div class="h-32 bg-slate-100 overflow-hidden">
-                      <img src="${doc.dataUrl}" alt="${escapeHtml(doc.label)}" class="w-full h-full object-cover cursor-pointer detail-doc-img" data-label="${escapeHtml(doc.label)}" />
-                    </div>
-                    <div class="p-2 flex items-center justify-between gap-1">
-                      <span class="text-[11px] font-bold text-[#0F172A] truncate">${escapeHtml(doc.label)}</span>
-                      <a href="${doc.dataUrl}" download="${escapeHtml((s.fullName + "_" + doc.label).replace(/\s+/g, "_"))}.jpg" class="text-[#0A66FF] p-1 shrink-0" title="Download">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                      </a>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>` : `
-              <div class="text-center py-8">
-                <div class="w-12 h-12 rounded-2xl bg-[#EEF4FF] text-[#0A66FF] flex items-center justify-center mx-auto mb-2.5">
-                  <i data-lucide="images" class="w-6 h-6"></i>
-                </div>
-                <p class="text-sm font-bold text-[#0F172A]">No document photos uploaded yet</p>
-                <p class="text-xs text-[#64748B] mt-1 mb-4">Add Aadhaar, PAN, Birth Certificate, Domicile, and Parent IDs.</p>
-              </div>`}
-          </div>`;
-      }
-
-      const container = document.getElementById("detailContent");
-      container.innerHTML = `
-        <div class="ios-card p-4 bg-gradient-to-br from-white to-[#F5F8FF] flex items-center gap-4">
-          ${avatarHtml}
-          <div class="min-w-0 flex-1">
-            <h2 class="text-xl font-extrabold text-[#0F172A] truncate">${escapeHtml(s.fullName)}</h2>
-            <p class="text-xs font-medium text-[#64748B] mt-0.5">Class ${escapeHtml(s.className || "—")}${s.section ? " - " + escapeHtml(s.section) : ""} ${s.rollNo ? "• Roll " + escapeHtml(s.rollNo) : ""}</p>
-            <div class="flex flex-wrap gap-1.5 mt-2.5">
-              ${s.bloodGroup ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-[#E11D48]">${escapeHtml(s.bloodGroup)}</span>` : ""}
-              ${s.admissionNo ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF4FF] text-[#0A66FF]">${escapeHtml(s.admissionNo)}</span>` : ""}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">${docEntries.length}/${DOC_SLOTS.length} Docs</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-1 rounded-2xl bg-slate-200/70 flex gap-1">
-          ${segBtn("overview", "Overview")}
-          ${segBtn("parents", "Parents")}
-          ${segBtn("documents", `Documents (${docEntries.length})`)}
-        </div>
-
-        ${bodyHtml}
-      `;
-
-      container.querySelectorAll(".detail-tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => openStudentDetail(s, btn.dataset.tab));
-      });
-      container.querySelectorAll(".copy-val-btn").forEach(btn => {
-        btn.addEventListener("click", () => copyText(btn.dataset.copy, btn.dataset.label));
-      });
-      container.querySelectorAll(".detail-doc-img").forEach(img => {
-        img.addEventListener("click", () => openLightbox(img.dataset.label, img.src));
-      });
-      const faceEl = container.querySelector(".detail-face-preview");
-      if (faceEl) faceEl.addEventListener("click", () => openLightbox(`${s.fullName} — Face Photo`, s.facePhoto));
-      const quickDocsBtn = container.querySelector("#quickUploadDocsBtn");
-      if (quickDocsBtn) quickDocsBtn.addEventListener("click", () => openAddEditModal(s, "documents"));
-
-      document.getElementById("detailModal").classList.remove("hidden");
-      if (window.lucide) lucide.createIcons({ root: container });
-    }
-
-    function printStudentSheet(s) {
-      const printArea = document.getElementById("printArea");
-      const docEntries = Object.entries(s.documents || {}).filter(([, v]) => v && v.dataUrl);
-      printArea.innerHTML = `
-        <div style="font-family: Arial, sans-serif; color: #111;">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0A66FF; padding-bottom:12px; margin-bottom:16px;">
-            <div>
-              <h1 style="margin:0; font-size:22px;">${escapeHtml(s.fullName)}</h1>
-              <p style="margin:4px 0 0; font-size:13px; color:#555;">Class ${escapeHtml(s.className)} ${escapeHtml(s.section)} | Roll No: ${escapeHtml(s.rollNo || "—")} | Adm No: ${escapeHtml(s.admissionNo || "—")}</p>
-            </div>
-            ${s.facePhoto ? `<img src="${s.facePhoto}" style="width:76px; height:76px; object-fit:cover; border-radius:10px; border:1px solid #ddd;" />` : ""}
-          </div>
-          <h3 style="font-size:13px; text-transform:uppercase; color:#0A66FF; margin:12px 0 6px;">Student Details</h3>
-          <table style="width:100%; border-collapse:collapse; font-size:12px;">
-            <tr><td style="padding:5px; border:1px solid #ddd;"><b>DOB:</b> ${escapeHtml(formatDateNice(s.dob))}</td><td style="padding:5px; border:1px solid #ddd;"><b>Gender:</b> ${escapeHtml(s.gender || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>Blood Group:</b> ${escapeHtml(s.bloodGroup || "—")}</td></tr>
-            <tr><td style="padding:5px; border:1px solid #ddd;"><b>Aadhaar:</b> ${escapeHtml(s.aadhaar || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>PAN:</b> ${escapeHtml(s.pan || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>Phone:</b> ${escapeHtml(s.phone || "—")}</td></tr>
-            <tr><td style="padding:5px; border:1px solid #ddd;"><b>Birth Cert.:</b> ${escapeHtml(s.birthCertNo || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>Domicile:</b> ${escapeHtml(s.domicileNo || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>APAAR ID:</b> ${escapeHtml(s.apaarId || "—")}</td></tr>
-            <tr><td colspan="3" style="padding:5px; border:1px solid #ddd;"><b>Address:</b> ${escapeHtml([s.address, s.city, s.state, s.pincode].filter(Boolean).join(", ") || "—")}</td></tr>
-          </table>
-          <h3 style="font-size:13px; text-transform:uppercase; color:#0A66FF; margin:14px 0 6px;">Parents Details</h3>
-          <table style="width:100%; border-collapse:collapse; font-size:12px;">
-            <tr><td style="padding:5px; border:1px solid #ddd;"><b>Father:</b> ${escapeHtml(s.father?.name || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>Phone:</b> ${escapeHtml(s.father?.phone || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>Aadhaar:</b> ${escapeHtml(s.father?.aadhaar || "—")} | <b>PAN:</b> ${escapeHtml(s.father?.pan || "—")}</td></tr>
-            <tr><td style="padding:5px; border:1px solid #ddd;"><b>Mother:</b> ${escapeHtml(s.mother?.name || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>Phone:</b> ${escapeHtml(s.mother?.phone || "—")}</td><td style="padding:5px; border:1px solid #ddd;"><b>Aadhaar:</b> ${escapeHtml(s.mother?.aadhaar || "—")} | <b>PAN:</b> ${escapeHtml(s.mother?.pan || "—")}</td></tr>
-          </table>
-          ${docEntries.length ? `
-            <h3 style="font-size:13px; text-transform:uppercase; color:#0A66FF; margin:16px 0 8px;">Attached Documents</h3>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              ${docEntries.map(([, d]) => `<div style="border:1px solid #ddd; padding:6px; border-radius:6px; break-inside:avoid;"><div style="font-size:11px; font-weight:bold; margin-bottom:4px;">${escapeHtml(d.label)}</div><img src="${d.dataUrl}" style="width:100%; max-height:190px; object-fit:contain;" /></div>`).join("")}
-            </div>` : ""}
-        </div>`;
-      window.print();
-    }
-
-    function openLightbox(title, src) {
-      document.getElementById("lightboxTitle").textContent = title || "Document Preview";
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightboxDownload").href = src;
-      document.getElementById("lightboxModal").classList.remove("hidden");
-    }
-
-    // =============================================
-    // SUPABASE & GITHUB (REAL VERIFICATION + AUTH)
-    // =============================================
-    let supabaseVerified = false;
-
-    function normalizeSupabaseUrl(raw) {
-      let u = (raw || "").trim().replace(/\/+$/, "");
-      if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
-      return u;
-    }
-
-    function setDiagMessage(msg, state = "neutral") {
-      const box = document.getElementById("cloudDiagBox");
-      const msgEl = document.getElementById("diagStatusMsg");
-      const timeEl = document.getElementById("diagLastSync");
-      if (!box || !msgEl) return;
-      msgEl.innerHTML = msg;
-      timeEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      box.className = "rounded-xl border p-3 text-[11px] space-y-1 " + (
-        state === "ok" ? "bg-emerald-50 border-emerald-200 text-emerald-800" :
-        state === "err" ? "bg-rose-50 border-rose-200 text-rose-800" :
-        state === "warn" ? "bg-amber-50 border-amber-200 text-amber-800" :
-        "bg-slate-50 border-slate-200/80 text-slate-600"
-      );
-    }
-
-    function initSupabaseFromConfig() {
-      const cfg = getCloudConfig();
-      supabaseVerified = false;
-      if (!window.supabase || typeof window.supabase.createClient !== "function") {
-        supabaseClient = null;
-        setDiagMessage("Supabase JS library could not load from CDN. Check internet connection or firewall.", "err");
-        updateCloudStatusUI();
-        return { ok: false, reason: "Supabase library failed to load (check internet)" };
-      }
-      const cleanUrl = normalizeSupabaseUrl(cfg.url);
-      const cleanKey = (cfg.key || "").trim();
-      if (!cleanUrl || !cleanKey) {
-        supabaseClient = null;
-        setDiagMessage("Enter both your Supabase Project URL and Anon Public Key.", "neutral");
-        updateCloudStatusUI();
-        return { ok: false, reason: "Enter both Project URL & Anon Key" };
-      }
-      try {
-        new URL(cleanUrl);
-      } catch (e) {
-        supabaseClient = null;
-        setDiagMessage("Invalid Project URL format. Example: <b>https://your-project.supabase.co</b>", "err");
-        updateCloudStatusUI();
-        return { ok: false, reason: "Invalid Supabase Project URL" };
-      }
-      try {
-        supabaseClient = window.supabase.createClient(cleanUrl, cleanKey);
-        // Listen for real OAuth session changes (e.g., after GitHub redirect)
-        if (supabaseClient.auth && typeof supabaseClient.auth.onAuthStateChange === "function") {
-          supabaseClient.auth.onAuthStateChange((_event, session) => {
-            const c = getCloudConfig();
-            if (session && session.user) {
-              const meta = session.user.user_metadata || {};
-              c.ghSignedIn = true;
-              c.ghUser = meta.user_name || meta.preferred_username || meta.full_name || session.user.email || "GitHub User";
-            } else {
-              c.ghSignedIn = false;
-            }
-            saveCloudConfig(c);
-            updateCloudStatusUI();
-          });
-        }
-        updateCloudStatusUI();
-        return { ok: true };
-      } catch (e) {
-        supabaseClient = null;
-        setDiagMessage("Client init failed: " + escapeHtml(e.message || "Unknown error"), "err");
-        updateCloudStatusUI();
-        return { ok: false, reason: e.message || "Could not create Supabase client" };
-      }
-    }
-
-    async function testSupabaseConnection(showSuccessToast = true) {
-      if (!supabaseClient) {
-        const res = initSupabaseFromConfig();
-        if (!res.ok) {
-          showToast(res.reason, "error");
-          return false;
-        }
-      }
-      const cfg = getCloudConfig();
-      const table = (cfg.table || "students").trim() || "students";
-      setDiagMessage("Testing live connection to <b>" + escapeHtml(table) + "</b>...", "neutral");
-      try {
-        const { error } = await supabaseClient.from(table).select("id").limit(1);
-        if (error) {
-          supabaseVerified = false;
-          let hint = escapeHtml(error.message || "Query failed");
-          if (/relation .* does not exist|PGRST205/i.test(error.message || error.code || "")) {
-            hint += "<br><b>Fix:</b> Tap <b>Copy SQL Schema</b> above and run it in your Supabase SQL Editor.";
-          } else if (/JWT|API key|401/i.test(error.message || "")) {
-            hint += "<br><b>Fix:</b> Double-check your <b>Anon Public Key</b> (Settings → API in Supabase).";
-          } else if (/permission denied|row-level security|42501/i.test(error.message || "")) {
-            hint += "<br><b>Fix:</b> Add the RLS policy from the SQL Schema in Supabase.";
-          }
-          setDiagMessage("Connection error: " + hint, "err");
-          updateCloudStatusUI();
-          showToast("Supabase error: " + (error.message || "Check diagnostics"), "error");
-          return false;
-        }
-        supabaseVerified = true;
-        // Also check active GitHub/OAuth session
-        try {
-          const { data: sessionData } = await supabaseClient.auth.getSession();
-          if (sessionData && sessionData.session && sessionData.session.user) {
-            const meta = sessionData.session.user.user_metadata || {};
-            cfg.ghSignedIn = true;
-            cfg.ghUser = meta.user_name || meta.preferred_username || meta.full_name || sessionData.session.user.email || cfg.ghUser || "GitHub User";
-            saveCloudConfig(cfg);
-          }
-        } catch (e) {}
-        setDiagMessage("Live connection verified! Table <b>" + escapeHtml(table) + "</b> is reachable and ready for sync.", "ok");
-        updateCloudStatusUI();
-        if (showSuccessToast) showToast("Supabase connected & verified!", "success");
-        return true;
-      } catch (e) {
-        supabaseVerified = false;
-        setDiagMessage("Network error: " + escapeHtml(e.message || "Could not reach Supabase") + "<br>Make sure your URL starts with <b>https://</b> and internet is active.", "err");
-        updateCloudStatusUI();
-        showToast("Could not reach Supabase server", "error");
-        return false;
-      }
-    }
-
-    function updateCloudStatusUI() {
-      const cfg = getCloudConfig();
-      const dot = document.getElementById("cloudStatusDot");
-      const text = document.getElementById("cloudStatusText");
-      const supaBadge = document.getElementById("supaBadge");
-      const ghBadge = document.getElementById("githubBadge");
-
-      if (supabaseClient && supabaseVerified) {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-        text.textContent = cfg.ghSignedIn ? `Supabase + GitHub (${cfg.ghUser || "User"})` : "Supabase Connected";
-        supaBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700";
-        supaBadge.textContent = "Verified";
-      } else if (supabaseClient) {
-        dot.className = "w-2 h-2 rounded-full bg-amber-400";
-        text.textContent = "Supabase (Unverified)";
-        supaBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700";
-        supaBadge.textContent = "Unverified";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-[#10B981]";
-        text.textContent = "Local Encrypted Vault";
-        supaBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600";
-        supaBadge.textContent = "Not Connected";
-      }
-
-      if (cfg.ghSignedIn) {
-        ghBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700";
-        ghBadge.textContent = cfg.ghUser ? `@${cfg.ghUser}` : "Signed In";
-      } else {
-        ghBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600";
-        ghBadge.textContent = "Signed Out";
-      }
-    }
-
-    function extractSupabaseProjectRef(url) {
-      try {
-        const host = new URL(normalizeSupabaseUrl(url)).hostname;
-        const m = host.match(/^([a-z0-9-]+)\.supabase\.(?:co|in|red)$/i);
-        return m ? m[1] : "";
-      } catch (e) { return ""; }
-    }
-
-    function studentToSupabaseRow(stu) {
-      return {
-        id: stu.id,
-        full_name: stu.fullName || "",
-        class_name: stu.className || "",
-        section: stu.section || "",
-        roll_no: stu.rollNo || "",
-        dob: stu.dob || "",
-        gender: stu.gender || "",
-        blood_group: stu.bloodGroup || "",
-        admission_no: stu.admissionNo || "",
-        admission_date: stu.admissionDate || "",
-        phone: stu.phone || "",
-        email: stu.email || "",
-        aadhaar: stu.aadhaar || "",
-        pan: stu.pan || "",
-        birth_cert_no: stu.birthCertNo || "",
-        domicile_no: stu.domicileNo || "",
-        apaar_id: stu.apaarId || "",
-        address: stu.address || "",
-        city: stu.city || "",
-        state: stu.state || "",
-        pincode: stu.pincode || "",
-        prev_school: stu.prevSchool || "",
-        father_name: stu.father?.name || "",
-        father_phone: stu.father?.phone || "",
-        father_occupation: stu.father?.occupation || "",
-        father_dob: stu.father?.dob || "",
-        father_aadhaar: stu.father?.aadhaar || "",
-        father_pan: stu.father?.pan || "",
-        mother_name: stu.mother?.name || "",
-        mother_phone: stu.mother?.phone || "",
-        mother_occupation: stu.mother?.occupation || "",
-        mother_dob: stu.mother?.dob || "",
-        mother_aadhaar: stu.mother?.aadhaar || "",
-        mother_pan: stu.mother?.pan || "",
-        guardian_name: stu.guardian?.name || "",
-        guardian_phone: stu.guardian?.phone || "",
-        documents_count: countDocs(stu),
-        face_photo: stu.facePhoto || "",
-        documents: stu.documents || {},
-        notes: stu.notes || "",
-        payload: stu,
-        updated_at: stu.updatedAt || new Date().toISOString()
-      };
-    }
-
-    async function autoCreateSupabaseTables(showToasts = true) {
-      const cfg = getCloudConfig();
-      const table = sanitizeTableName(cfg.table || "students");
-      const sql = buildSupabaseSqlSchema(table);
-      const projectRef = extractSupabaseProjectRef(cfg.url);
-      const pat = (cfg.pat || "").trim();
-
-      // Method 1: If Personal Access Token (sbp_...) is provided, auto-execute DDL via Supabase Management API
-      if (pat && projectRef) {
-        setDiagMessage("Auto-creating table <b>" + escapeHtml(table) + "</b> &amp; all columns in Supabase...", "neutral");
-        try {
-          const resp = await fetch(`https://api.supabase.com/v1/projects/${projectRef}/database/query`, {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${pat}`,
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ query: sql })
-          });
-          if (!resp.ok) {
-            const errTxt = await resp.text().catch(() => "");
-            throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 180) || "Check Access Token permissions"}`);
-          }
-          setDiagMessage("Table <b>" + escapeHtml(table) + "</b> and all 40+ columns auto-created successfully!", "ok");
-          if (showToasts) showToast(`Table '${table}' & columns created!`, "success");
-          return true;
-        } catch (e) {
-          setDiagMessage("Auto-create via token failed: " + escapeHtml(e.message || "CORS or invalid token") + "<br>Fallback: Tap <b>Copy SQL Schema</b> → <b>Open SQL Editor</b> and click Run.", "warn");
-          if (showToasts) showToast("Auto-create blocked — use Open SQL Editor", "error");
-          return false;
-        }
-      }
-
-      // Method 2: Try optional RPC helper if user installed setup_student_vault()
-      if (supabaseClient && typeof supabaseClient.rpc === "function") {
-        try {
-          const { error } = await supabaseClient.rpc("setup_student_vault");
-          if (!error) {
-            setDiagMessage("Table <b>" + escapeHtml(table) + "</b> verified via Supabase RPC!", "ok");
-            if (showToasts) showToast("Tables verified via RPC!", "success");
-            return true;
-          }
-        } catch (e) {}
-      }
-
-      // Method 3: Copy SQL automatically & guide to 1-click SQL Editor
-      copyText(sql, "Full SQL Schema");
-      setDiagMessage("Full SQL schema with all columns copied! Paste it into <b>Supabase SQL Editor</b> and click <b>Run</b> (or enter an optional <b>sbp_...</b> Access Token above to auto-run).", "warn");
-      if (showToasts) showToast("SQL copied — paste in Supabase SQL Editor", "info");
-      return false;
-    }
-
-    function ensureSupabaseClientFromInputs() {
-      const urlEl = document.getElementById("supaUrlInput");
-      const keyEl = document.getElementById("supaKeyInput");
-      const tblEl = document.getElementById("supaTableInput");
-      const patEl = document.getElementById("supaPatInput");
-      const cfg = getCloudConfig();
-      let changed = false;
-      if (urlEl && urlEl.value.trim()) {
-        const nu = normalizeSupabaseUrl(urlEl.value);
-        if (nu !== cfg.url) { cfg.url = nu; changed = true; }
-      }
-      if (keyEl && keyEl.value.trim() && keyEl.value.trim() !== cfg.key) {
-        cfg.key = keyEl.value.trim(); changed = true;
-      }
-      if (tblEl && tblEl.value.trim()) {
-        const nt = sanitizeTableName(tblEl.value);
-        if (nt !== cfg.table) { cfg.table = nt; changed = true; }
-      }
-      if (patEl && patEl.value.trim() !== (cfg.pat || "")) {
-        cfg.pat = patEl.value.trim(); changed = true;
-      }
-      if (changed || !supabaseClient) {
-        saveCloudConfig(cfg);
-        initSupabaseFromConfig();
-      }
-      return supabaseClient;
-    }
-
-    function studentToCompactRow(stu) {
-      return {
-        id: stu.id,
-        full_name: stu.fullName || "",
-        class_name: stu.className || "",
-        payload: stu,
-        updated_at: stu.updatedAt || new Date().toISOString()
-      };
-    }
-
-    function supabaseRowToStudent(row) {
-      const base = (row && row.payload && typeof row.payload === "object") ? JSON.parse(JSON.stringify(row.payload)) : {};
-      const id = base.id || row.id;
-      if (!id) return null;
-      return {
-        ...base,
-        id,
-        fullName: base.fullName || row.full_name || "Unnamed Student",
-        className: base.className || row.class_name || "",
-        section: base.section || row.section || "",
-        rollNo: base.rollNo || row.roll_no || "",
-        dob: base.dob || row.dob || "",
-        gender: base.gender || row.gender || "",
-        bloodGroup: base.bloodGroup || row.blood_group || "",
-        admissionNo: base.admissionNo || row.admission_no || "",
-        admissionDate: base.admissionDate || row.admission_date || "",
-        phone: base.phone || row.phone || "",
-        email: base.email || row.email || "",
-        aadhaar: base.aadhaar || row.aadhaar || "",
-        pan: base.pan || row.pan || "",
-        birthCertNo: base.birthCertNo || row.birth_cert_no || "",
-        domicileNo: base.domicileNo || row.domicile_no || "",
-        apaarId: base.apaarId || row.apaar_id || "",
-        address: base.address || row.address || "",
-        city: base.city || row.city || "",
-        state: base.state || row.state || "",
-        pincode: base.pincode || row.pincode || "",
-        prevSchool: base.prevSchool || row.prev_school || "",
-        notes: base.notes || row.notes || "",
-        facePhoto: base.facePhoto || row.face_photo || "",
-        documents: (base.documents && Object.keys(base.documents).length > 0) ? base.documents : (row.documents || {}),
-        father: {
-          name: base.father?.name || row.father_name || "",
-          phone: base.father?.phone || row.father_phone || "",
-          occupation: base.father?.occupation || row.father_occupation || "",
-          dob: base.father?.dob || row.father_dob || "",
-          aadhaar: base.father?.aadhaar || row.father_aadhaar || "",
-          pan: base.father?.pan || row.father_pan || ""
-        },
-        mother: {
-          name: base.mother?.name || row.mother_name || "",
-          phone: base.mother?.phone || row.mother_phone || "",
-          occupation: base.mother?.occupation || row.mother_occupation || "",
-          dob: base.mother?.dob || row.mother_dob || "",
-          aadhaar: base.mother?.aadhaar || row.mother_aadhaar || "",
-          pan: base.mother?.pan || row.mother_pan || ""
-        },
-        guardian: {
-          name: base.guardian?.name || row.guardian_name || "",
-          phone: base.guardian?.phone || row.guardian_phone || ""
-        },
-        updatedAt: base.updatedAt || row.updated_at || new Date().toISOString()
-      };
-    }
-
-    function isSchemaColumnError(err) {
-      const msg = ((err && err.message) || "") + " " + ((err && err.code) || "");
-      return /PGRST204|schema cache|column .* does not exist|Could not find the .* column/i.test(msg);
-    }
-
-    async function upsertStudentRowWithFallback(table, stu) {
-      // Try full structured columns first (avoid duplicating huge base64 inside payload by slimming only when needed)
-      const fullRow = studentToSupabaseRow(stu);
-      let res = await supabaseClient.from(table).upsert(fullRow, { onConflict: "id" });
-      if (!res.error) return { ok: true, mode: "full" };
-
-      // Fallback to compact 5-column schema if table was created with the older SQL
-      if (isSchemaColumnError(res.error)) {
-        const compactRow = studentToCompactRow(stu);
-        res = await supabaseClient.from(table).upsert(compactRow, { onConflict: "id" });
-        if (!res.error) return { ok: true, mode: "compact" };
-      }
-      return { ok: false, error: res.error };
-    }
-
-    async function syncSingleStudentToSupabase(stu) {
-      const client = ensureSupabaseClientFromInputs();
-      if (!client) return;
-      const cfg = getCloudConfig();
-      const table = sanitizeTableName(cfg.table || "students");
-      try {
-        const result = await upsertStudentRowWithFallback(table, stu);
-        if (!result.ok) showToast("Cloud sync warning: " + (result.error?.message || "Failed"), "error");
-      } catch (e) { showToast("Saved locally (cloud offline)", "info"); }
-    }
-
-    async function deleteStudentFromSupabase(id) {
-      const client = ensureSupabaseClientFromInputs();
-      if (!client) return;
-      const cfg = getCloudConfig();
-      const table = sanitizeTableName(cfg.table || "students");
-      try {
-        const { error } = await client.from(table).delete().eq("id", id);
-        if (error) showToast("Cloud delete warning: " + error.message, "error");
-      } catch (e) {}
-    }
-
-    async function pushAllToSupabase() {
-      const client = ensureSupabaseClientFromInputs();
-      if (!client) { showToast("Enter Supabase URL & Anon Key first", "error"); return; }
-      const cfg = getCloudConfig();
-      const table = sanitizeTableName(cfg.table || "students");
-      const btn = document.getElementById("pushSupaBtn");
-      const origHtml = btn ? btn.innerHTML : "";
-      if (btn) { btn.disabled = true; btn.innerHTML = "Pushing..."; }
-
-      try {
-        if (students.length === 0) {
-          setDiagMessage("No local students to push.", "warn");
-          showToast("No local students to push", "info");
-          return;
-        }
-        let pushed = 0;
-        let usedCompact = false;
-        let lastErr = null;
-
-        // Push one-by-one so large base64 photos never exceed a single batch body limit
-        for (let i = 0; i < students.length; i++) {
-          setDiagMessage(`Pushing student <b>${i + 1} / ${students.length}</b> (${escapeHtml(students[i].fullName)})...`, "neutral");
-          const result = await upsertStudentRowWithFallback(table, students[i]);
-          if (result.ok) {
-            pushed++;
-            if (result.mode === "compact") usedCompact = true;
-          } else {
-            lastErr = result.error;
-            break;
-          }
-        }
-
-        if (lastErr) throw lastErr;
-        supabaseVerified = true;
-        updateCloudStatusUI();
-        if (usedCompact) {
-          setDiagMessage(`Pushed <b>${pushed}</b> student(s) using core columns! Tip: Run the updated <b>Copy SQL Schema</b> once in Supabase SQL Editor to split all 40+ columns.`, "ok");
-        } else {
-          setDiagMessage(`Pushed <b>${pushed}</b> student(s) with all columns &amp; photos to table <b>${escapeHtml(table)}</b>.`, "ok");
-        }
-        showToast(`Pushed ${pushed} student(s) to Supabase!`, "success");
-      } catch (e) {
-        let msg = escapeHtml(e?.message || "Check table & URL");
-        if (/relation .* does not exist|PGRST205/i.test(e?.message || e?.code || "")) {
-          msg += "<br><b>Fix:</b> Tap <b>Copy SQL Schema</b> → <b>Open SQL Editor</b> and click Run.";
-        } else if (/permission denied|row-level security|42501/i.test(e?.message || "")) {
-          msg += "<br><b>Fix:</b> Enable the RLS policy from the SQL Schema in Supabase.";
-        } else if (/413|payload too large/i.test(e?.message || "")) {
-          msg += "<br><b>Fix:</b> One student has very large document photos. Try replacing them with smaller images.";
-        }
-        setDiagMessage("Push failed: " + msg, "err");
-        showToast("Push failed: " + (e?.message || "Check diagnostics"), "error");
-      } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = origHtml; if (window.lucide) lucide.createIcons({ root: btn }); }
-      }
-    }
-
-    async function pullAllFromSupabase() {
-      const client = ensureSupabaseClientFromInputs();
-      if (!client) { showToast("Enter Supabase URL & Anon Key first", "error"); return; }
-      const cfg = getCloudConfig();
-      const table = sanitizeTableName(cfg.table || "students");
-      const btn = document.getElementById("pullSupaBtn");
-      const origHtml = btn ? btn.innerHTML : "";
-      if (btn) { btn.disabled = true; btn.innerHTML = "Pulling..."; }
-
-      try {
-        setDiagMessage(`Pulling records from <b>${escapeHtml(table)}</b>...`, "neutral");
-        const { data, error } = await client.from(table).select("*");
-        if (error) throw error;
-        supabaseVerified = true;
-        if (!data || data.length === 0) {
-          setDiagMessage("Connected! Table <b>" + escapeHtml(table) + "</b> currently has 0 rows.", "warn");
-          showToast("No records found on Supabase", "info");
-          updateCloudStatusUI();
-          return;
-        }
-        let count = 0;
-        for (const row of data) {
-          const stu = supabaseRowToStudent(row);
-          if (stu) {
-            const idx = students.findIndex(s => s.id === stu.id);
-            if (idx >= 0) students[idx] = stu;
-            else students.push(stu);
-            await persistStudent(stu);
-            count++;
-          }
-        }
-        renderAll();
-        setDiagMessage(`Pulled <b>${count}</b> student(s) from table <b>${escapeHtml(table)}</b>.`, "ok");
-        showToast(`Pulled ${count} student(s) from Supabase!`, "success");
-      } catch (e) {
-        let msg = escapeHtml(e?.message || "Check connection");
-        if (/relation .* does not exist|PGRST205/i.test(e?.message || e?.code || "")) {
-          msg += "<br><b>Fix:</b> Tap <b>Copy SQL Schema</b> → <b>Open SQL Editor</b> and click Run.";
-        }
-        setDiagMessage("Pull failed: " + msg, "err");
-        showToast("Pull failed: " + (e?.message || "Check diagnostics"), "error");
-      } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = origHtml; if (window.lucide) lucide.createIcons({ root: btn }); }
-      }
-    }
-
-    // =============================================
-    // EVENT BINDINGS
-    // =============================================
-    function bindEvents() {
-      // PIN Keypad
-      document.querySelectorAll("[data-key]").forEach(btn => btn.addEventListener("click", () => handlePinDigit(btn.dataset.key)));
-      document.getElementById("pinBackspaceBtn").addEventListener("click", () => {
-        if (pinBuffer.length > 0) { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
-      });
-      document.getElementById("pinCancelBtn").addEventListener("click", () => {
-        if (pinMode === "setup_confirm") showPinScreen("setup");
-        else if (pinMode === "unlock_student" || pinMode.startsWith("change_")) {
-          pendingStudentUnlockId = null;
-          document.getElementById("pinOverlay").classList.add("hidden");
-        } else { pinBuffer = ""; updatePinDots(); }
-      });
-      window.addEventListener("keydown", (e) => {
-        if (document.getElementById("pinOverlay").classList.contains("hidden")) return;
-        if (e.key >= "0" && e.key <= "9") handlePinDigit(e.key);
-        else if (e.key === "Backspace") { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
-      });
-
-      // Search
-      const searchInput = document.getElementById("searchInput");
-      const clearSearchBtn = document.getElementById("clearSearchBtn");
-      searchInput.addEventListener("input", () => {
-        searchQuery = searchInput.value;
-        clearSearchBtn.classList.toggle("hidden", !searchQuery);
-        renderStudentList();
-      });
-      clearSearchBtn.addEventListener("click", () => {
-        searchInput.value = ""; searchQuery = "";
-        clearSearchBtn.classList.add("hidden");
-        renderStudentList(); searchInput.focus();
-      });
-
-      // Main Actions
-      document.getElementById("addStudentBtn").addEventListener("click", () => openAddEditModal(null, "basic"));
-      document.getElementById("lockAppBtn").addEventListener("click", () => {
-        ["mainApp", "detailModal", "studentFormModal", "settingsModal"].forEach(id => document.getElementById(id).classList.add("hidden"));
-        showPinScreen("unlock_app");
-      });
-      document.getElementById("quickSyncBtn").addEventListener("click", () => {
-        if (supabaseClient) pushAllToSupabase();
-        else document.getElementById("openSettingsBtn").click();
-      });
-
-      // Form Modal Controls
-      document.getElementById("closeFormBtn").addEventListener("click", () => document.getElementById("studentFormModal").classList.add("hidden"));
-      document.getElementById("saveStudentTopBtn").addEventListener("click", () => handleSaveStudent());
-      document.getElementById("saveStudentBottomBtn").addEventListener("click", () => handleSaveStudent());
-      document.getElementById("studentForm").addEventListener("submit", handleSaveStudent);
-      document.querySelectorAll(".form-tab").forEach(btn => btn.addEventListener("click", () => switchFormTab(btn.dataset.tab)));
-      document.getElementById("formPrevBtn").addEventListener("click", () => {
-        const i = TAB_ORDER.indexOf(currentFormTab);
-        if (i > 0) switchFormTab(TAB_ORDER[i - 1]);
-      });
-      document.getElementById("formNextBtn").addEventListener("click", () => {
-        const i = TAB_ORDER.indexOf(currentFormTab);
-        if (i < TAB_ORDER.length - 1) switchFormTab(TAB_ORDER[i + 1]);
-      });
-
-      // Face Photo Upload + Drag & Drop + Live Camera
-      document.getElementById("triggerFaceUploadBtn").addEventListener("click", () => {
-        const inp = document.getElementById("faceFileInput");
-        inp.value = "";
-        inp.click();
-      });
-      document.getElementById("faceFileInput").addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        try {
-          formFacePhoto = await readImageFileSafe(file, 700, 0.84);
-          updateFacePreview();
-          showToast("Face photo added!", "success");
-        } catch (err) { showToast("Could not load image", "error"); }
-      });
-      document.getElementById("openLiveCameraBtn").addEventListener("click", () => openCameraModal("face"));
-      document.getElementById("removeFaceBtn").addEventListener("click", () => { formFacePhoto = ""; updateFacePreview(); });
-
-      const faceDz = document.getElementById("faceDropzone");
-      faceDz.addEventListener("dragover", (e) => { e.preventDefault(); faceDz.classList.add("dropzone-active"); });
-      faceDz.addEventListener("dragleave", () => faceDz.classList.remove("dropzone-active"));
-      faceDz.addEventListener("drop", async (e) => {
-        e.preventDefault();
-        faceDz.classList.remove("dropzone-active");
-        const file = e.dataTransfer?.files?.[0];
-        if (!file) return;
-        try {
-          formFacePhoto = await readImageFileSafe(file, 700, 0.84);
-          updateFacePreview();
-          showToast("Face photo added!", "success");
-        } catch (err) { showToast("Could not load dropped image", "error"); }
-      });
-
-      // Shared Document File Input
-      document.getElementById("sharedDocFileInput").addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file || !activeDocTarget) return;
-        try {
-          const dataUrl = await readImageFileSafe(file, 1400, 0.8);
-          formDocs[activeDocTarget.key] = { label: activeDocTarget.label, dataUrl };
-          renderDocSlots();
-          showToast(`${activeDocTarget.label} attached!`, "success");
-        } catch (err) { showToast("Could not load document photo", "error"); }
-      });
-
-      // Custom Document Slot
-      document.getElementById("addCustomDocBtn").addEventListener("click", () => {
-        const input = document.getElementById("customDocNameInput");
-        const label = input.value.trim();
-        if (!label) { showToast("Enter a document name first", "error"); return; }
-        formDocs["custom_" + Date.now()] = { label, dataUrl: "" };
-        input.value = "";
-        renderDocSlots();
-      });
-
-      // Camera Modal Controls
-      document.getElementById("closeCameraBtn").addEventListener("click", closeCameraModal);
-      document.getElementById("snapPhotoBtn").addEventListener("click", snapFromCamera);
-      document.getElementById("switchCameraBtn").addEventListener("click", async () => {
-        cameraFacing = cameraFacing === "user" ? "environment" : "user";
-        await startCameraStream();
-      });
-      document.getElementById("cameraFallbackUploadBtn").addEventListener("click", () => {
-        closeCameraModal();
-        if (cameraTargetMode === "face") document.getElementById("triggerFaceUploadBtn").click();
-        else {
-          const inp = document.getElementById("sharedDocFileInput");
-          inp.value = "";
-          inp.click();
-        }
-      });
-
-      // Detail Modal Controls
-      document.getElementById("closeDetailBtn").addEventListener("click", () => document.getElementById("detailModal").classList.add("hidden"));
-      document.getElementById("editStudentBtn").addEventListener("click", () => {
-        const stu = students.find(s => s.id === selectedStudentId);
-        if (stu) openAddEditModal(stu, activeDetailTab === "documents" ? "documents" : activeDetailTab === "parents" ? "parents" : "basic");
-      });
-      document.getElementById("printStudentBtn").addEventListener("click", () => {
-        const stu = students.find(s => s.id === selectedStudentId);
-        if (stu) printStudentSheet(stu);
-      });
-      document.getElementById("deleteStudentBtn").addEventListener("click", () => {
-        const stu = students.find(s => s.id === selectedStudentId);
-        if (!stu) return;
-        openConfirm("Delete Student?", `Permanently delete ${stu.fullName} and all attached documents?`, "Delete", async () => {
-          students = students.filter(s => s.id !== stu.id);
-          await removeStudentRecord(stu.id);
-          if (supabaseClient) await deleteStudentFromSupabase(stu.id);
-          document.getElementById("detailModal").classList.add("hidden");
-          renderAll();
-          showToast("Student deleted", "success");
-        });
-      });
-
-      // Settings Modal
-      document.getElementById("openSettingsBtn").addEventListener("click", () => {
-        const cfg = getCloudConfig();
-        document.getElementById("supaUrlInput").value = cfg.url || "";
-        document.getElementById("supaKeyInput").value = cfg.key || "";
-        document.getElementById("supaTableInput").value = cfg.table || "students";
-        document.getElementById("supaPatInput").value = cfg.pat || "";
-        document.getElementById("ghUserInput").value = cfg.ghUser || "";
-        updateCloudStatusUI();
-        document.getElementById("settingsModal").classList.remove("hidden");
-      });
-      document.getElementById("closeSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.add("hidden"));
-      document.getElementById("saveSupaBtn").addEventListener("click", async () => {
-        const cfg = getCloudConfig();
-        cfg.url = normalizeSupabaseUrl(document.getElementById("supaUrlInput").value);
-        cfg.key = document.getElementById("supaKeyInput").value.trim();
-        cfg.table = sanitizeTableName(document.getElementById("supaTableInput").value || "students");
-        cfg.pat = document.getElementById("supaPatInput").value.trim();
-        document.getElementById("supaUrlInput").value = cfg.url;
-        document.getElementById("supaTableInput").value = cfg.table;
-        saveCloudConfig(cfg);
-        const initRes = initSupabaseFromConfig();
-        if (!initRes.ok) {
-          showToast(initRes.reason, "error");
-          return;
-        }
-        if (cfg.pat) {
-          await autoCreateSupabaseTables(false);
-        }
-        await testSupabaseConnection(true);
-      });
-      document.getElementById("autoCreateTablesBtn").addEventListener("click", async () => {
-        const cfg = getCloudConfig();
-        cfg.url = normalizeSupabaseUrl(document.getElementById("supaUrlInput").value);
-        cfg.key = document.getElementById("supaKeyInput").value.trim();
-        cfg.table = sanitizeTableName(document.getElementById("supaTableInput").value || "students");
-        cfg.pat = document.getElementById("supaPatInput").value.trim();
-        saveCloudConfig(cfg);
-        initSupabaseFromConfig();
-        const ok = await autoCreateSupabaseTables(true);
-        if (ok) await testSupabaseConnection(false);
-      });
-      document.getElementById("copySqlBtn").addEventListener("click", () => {
-        const t = sanitizeTableName(document.getElementById("supaTableInput").value || "students");
-        copyText(buildSupabaseSqlSchema(t), "SQL Schema");
-      });
-      document.getElementById("openSqlEditorBtn").addEventListener("click", () => {
-        const rawUrl = document.getElementById("supaUrlInput").value || getCloudConfig().url;
-        const ref = extractSupabaseProjectRef(rawUrl);
-        const t = sanitizeTableName(document.getElementById("supaTableInput").value || "students");
-        copyText(buildSupabaseSqlSchema(t), "SQL Schema");
-        const target = ref ? `https://supabase.com/dashboard/project/${ref}/sql/new` : "https://supabase.com/dashboard";
-        window.open(target, "_blank", "noopener,noreferrer");
-      });
-      document.getElementById("pushSupaBtn").addEventListener("click", pushAllToSupabase);
-      document.getElementById("pullSupaBtn").addEventListener("click", pullAllFromSupabase);
-
-      document.getElementById("githubOAuthBtn").addEventListener("click", async () => {
-        if (!supabaseClient || !supabaseClient.auth || !supabaseClient.auth.signInWithOAuth) {
-          showToast("Connect & verify Supabase URL & Key first", "info");
-          return;
-        }
-        const isHttp = location.protocol === "http:" || location.protocol === "https:";
-        if (!isHttp) {
-          setDiagMessage("GitHub OAuth cannot redirect back to a local <b>file://</b> page. Host <b>student_vault.html</b> on GitHub Pages, Netlify, or <b>http://localhost</b> and add that URL in Supabase → Authentication → URL Configuration.", "warn");
-          showToast("Host on https:// or localhost for GitHub OAuth", "error");
-          return;
-        }
-        const cfg = getCloudConfig();
-        const ghUser = document.getElementById("ghUserInput").value.trim();
-        if (ghUser) { cfg.ghUser = ghUser; saveCloudConfig(cfg); }
-        try {
-          const redirectTo = location.origin + location.pathname;
-          const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: "github",
-            options: { redirectTo }
-          });
-          if (error) throw error;
-          showToast("Redirecting to GitHub login...", "success");
-        } catch (e) {
-          setDiagMessage("GitHub Login error: " + escapeHtml(e.message || "Enable GitHub Provider in Supabase Dashboard → Authentication → Providers."), "err");
-          showToast(e.message || "Enable GitHub provider in Supabase first", "error");
-        }
-      });
-      document.getElementById("githubLogoutBtn").addEventListener("click", async () => {
-        const cfg = getCloudConfig();
-        cfg.ghSignedIn = false;
-        saveCloudConfig(cfg);
-        if (supabaseClient && supabaseClient.auth) { try { await supabaseClient.auth.signOut(); } catch (e) {} }
-        updateCloudStatusUI();
-        showToast("Signed out from GitHub", "info");
-      });
-
-      document.getElementById("changePinBtn").addEventListener("click", () => {
-        document.getElementById("settingsModal").classList.add("hidden");
-        showPinScreen("change_verify");
-      });
-      document.getElementById("resetPinBtn").addEventListener("click", () => {
-        document.getElementById("settingsModal").classList.add("hidden");
-        document.getElementById("lockAppBtn").click();
-      });
-
-      // Backup Export / Import
-      document.getElementById("exportBackupBtn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), students }, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `student_vault_backup_${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("Backup JSON downloaded", "success");
-      });
-      document.getElementById("importBackupBtn").addEventListener("click", () => {
-        const inp = document.getElementById("importBackupInput");
-        inp.value = "";
-        inp.click();
-      });
-      document.getElementById("importBackupInput").addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        try {
-          const parsed = JSON.parse(await file.text());
-          const list = Array.isArray(parsed) ? parsed : (parsed.students || []);
-          let imported = 0;
-          for (const stu of list) {
-            if (stu && stu.id && stu.fullName) {
-              const idx = students.findIndex(x => x.id === stu.id);
-              if (idx >= 0) students[idx] = stu;
-              else students.push(stu);
-              await persistStudent(stu);
-              imported++;
-            }
-          }
-          renderAll();
-          showToast(`Imported ${imported} student(s)`, "success");
-        } catch (err) { showToast("Invalid backup JSON file", "error"); }
-      });
-
-      // Lightbox & Confirm
-      document.getElementById("closeLightboxBtn").addEventListener("click", () => document.getElementById("lightboxModal").classList.add("hidden"));
-      document.getElementById("confirmCancelBtn").addEventListener("click", () => {
-        confirmCallback = null;
-        document.getElementById("confirmModal").classList.add("hidden");
-      });
-      document.getElementById("confirmOkBtn").addEventListener("click", () => {
-        document.getElementById("confirmModal").classList.add("hidden");
-        if (typeof confirmCallback === "function") confirmCallback();
-        confirmCallback = null;
-      });
-    }
-
-    async function bootstrap() {
-      await initIndexedDB();
-      students = await loadAllStudents();
-      if (students.length === 0) {
-        students = createDemoStudents();
-        for (const s of students) await persistStudent(s);
-      }
-      initSupabaseFromConfig();
-      if (supabaseClient) { testSupabaseConnection(false); }
-      bindEvents();
-      if (window.lucide) lucide.createIcons();
-
-      if (!lsGet(STORAGE_KEYS.pin)) showPinScreen("setup");
-      else showPinScreen("unlock_app");
-    }
-
-    bootstrap();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
